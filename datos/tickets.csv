@@ -10,19 +10,19 @@ TK-0617,2026-01-03,Logística,PC-LOG-01,"urgente: me sale un mensaje de que falt
 TK-0672,2026-01-03,Almacén,PC-ALM-11,"Tengo un problema, mi clave no cumple los requisitos nuevos desde ayer. Me psaó ayer también.",Acceso / Contraseña,Media,82
 TK-0891,2026-01-03,Atención al cliente,PC-ATC-11,"Urgente: le monitor no da imagen, ayuda",Hardware,Alta,120
 TK-0027,2026-01-04,Gerencia,PC-GER-13,Excel se queda congelado,Software,Media,87
-TK-0385,2026-01-04,Almacén,PC-ALM-01,Urgente: no imprime a doble cara otra vez. Estoy con un cliente esperando.,Impresora,Alta,47
+TK-0385,2026-01-04,Almacén,PC-ALM-01,Urgente: no imprime a doble cara otra vez. Estoy con un cliente esperando.,Impresora,Baja,47
 TK-0088,2026-01-05,Recepción,PC-REC-10,"Tengo un problema, no puedo iniciar sesion",Acceso / Contraseña,Media,59
-TK-0220,2026-01-05,Logística,PC-LOG-03,La cola de impresion esta trabada por favor,Impresora,Media,41
+TK-0220,2026-01-05,Logística,PC-LOG-03,La cola de impresion esta trabada por favor,Impresora,Alta,41
 TK-0729,2026-01-05,RRHH,PC-RRHH-12,Urgente: se corta la conexión a cada rato por favor,Red / Internet,Alta,8
 TK-0824,2026-01-05,Ventas,PC-VEN-15,"Hola buen dia, no tengo permisos para abrir la carpeta compartida otra vez. Estoy con un cliente esperando.",Acceso / Contraseña,Alta,62
 TK-0244,2026-01-06,Atención al cliente,PC-ATC-13,"Tengo un problema, no me deja entrar a la plataforma x favor. Me urge para el cierre del dia.",Acceso / Contraseña,Alta,71
 TK-0853,2026-01-06,RRHH,PC-RRHH-13,"Buenas, se rompió la pantalla por favor. Empezó después del corte de luz.",Hardware,Media,124
 TK-0013,2026-01-07,RRHH,PC-RRHH-01,"Tengo un problema, perdi mi celular y no puedo validar mi acceso desde ayer",Acceso / Contraseña,Media,74
-TK-0727,2026-01-07,Contabilidad,PC-CONT-04,"Hola buen dia, la cola de impresion esta trabada desde esta manana",Impresora,Media,41
+TK-0727,2026-01-07,Contabilidad,PC-CONT-04,"Hola buen dia, la cola de impresion esta trabada desde esta manana",Impresora,Alta,41
 TK-0798,2026-01-07,Ventas,PC-VEN-03,Ayuda: la red está caída urgente!!. Ya probé apagar y prender.,Red / Internet,Alta,12
 TK-0931,2026-01-07,Almacén,PC-ALM-11,urgente: se cayo el internet por favor (ERR_CONNECTION_TIMED_OUT),Red / Internet,Alta,2
 TK-0965,2026-01-07,Atención al cliente,PC-ATC-03,Sale un error en la impresora x fvaor,Impresora,Media,43
-TK-0064,2026-01-08,Recepción,PC-REC-05,Oye la laptop no carga por favor (mensaje: no boot device),Hardware,Media,122
+TK-0064,2026-01-08,Recepción,PC-REC-05,Oye la laptop no carga por favor (mensaje: no boot device),Hardware,Alta,122
 TK-0148,2026-01-08,Atención al cliente,PC-ATC-14,"buenas, no puedo entrar a la intranet desde mi casa urgente!!",Red / Internet,Alta,14
 TK-0480,2026-01-08,Logística,PC-LOG-15,"Hola, el escáner no funciona x favor",Impresora,Media,37
 TK-0781,2026-01-08,Sistemas,PC-SIS-14,El wifi esta muy lento. Antes funcionaba bien. (ERR_CONNECTION_TIMED_OUT),Red / Internet,Media,4
@@ -38,7 +38,7 @@ TK-0245,2026-01-11,Contabilidad,PC-CONT-12,Ayuda: necesito dar de baja el usuari
 TK-0323,2026-01-11,Gerencia,PC-GER-04,"Ayuda: windows no termina de actualizar, es urgente. Me urge para el cierre del día.",Software,Alta,97
 TK-0914,2026-01-11,Ventas,PC-VEN-11,"urgente: word no guarda los cambios, es urgente. Le pasa a otros companeros del area.",Software,Alta,99
 TK-0004,2026-01-12,Contabilidad,PC-CONT-10,"Tengo un problema, elc argador no sirve, ayuda",Hardware,Media,127
-TK-0291,2026-01-12,Ventas,PC-VEN-02,fallo la actualizacion de la plataforma desde ayer. Me paso ayer tambien.,Software,Media,101
+TK-0291,2026-01-12,Ventas,PC-VEN-02,fallo la actualizacion de la plataforma desde ayer. Me paso ayer tambien.,Software,Alta,101
 TK-0577,2026-01-12,Logística,PC-LOG-08,"El ventilador de la pc hace ruido, ayuda",Hardware,Media,130
 TK-0944,2026-01-12,Ventas,PC-VEN-09,La computadora no enciende de nuevo,Hardware,Alta,113
 TK-0158,2026-01-13,RRHH,PC-RRHH-08,"Tengo un problema, el acceso a la plataforma dice que no estoy autorizado, gracias (aadsts50126)",Acceso / Contraseña,Media,80
@@ -46,7 +46,7 @@ TK-0353,2026-01-13,Contabilidad,PC-CONT-08,"Tengo un problema, no puedo imprimir
 TK-0384,2026-01-13,Logística,PC-LOG-02,No encuentro la impresora de la tienda urgente!!. ya reinicié y sigue igual.,Impresora,Alta,33
 TK-0825,2026-01-13,Gerencia,PC-GER-04,"hola, la conexión remota se desconecta sola, es urgente",Red / Internet,Alta,17
 TK-0108,2026-01-14,Contabilidad,PC-CONT-01,Me sale acceso denegado desd eayer,Acceso / Contraseña,Media,66
-TK-0361,2026-01-14,Almacén,PC-ALM-02,Urgente: se escucha un pitido al encender la pc urgente!!,Hardware,Alta,140
+TK-0361,2026-01-14,Almacén,PC-ALM-02,Urgente: se escucha un pitido al encender la pc urgente!!,Hardware,Baja,140
 TK-0542,2026-01-14,Gerencia,PC-GER-10,"Hola, el acceso al sistema de ventas dice que no estoy autorizado, gracias. Estoy con un cliente esperando.",Acceso / Contraseña,Alta,80
 TK-0660,2026-01-14,Almacén,PC-ALM-06,"urgent:e no tengo permisos para abrir la carpeta compartida, ayuda",Acceso / Contraseña,Media,62
 TK-0226,2026-01-15,RRHH,PC-RRHH-14,"Hola buen dia, excel no reconoce el archivo, ayuda. Antes funcionaba bien.",Software,Media,104
@@ -72,14 +72,14 @@ TK-0104,2026-01-22,Almacén,PC-ALM-08,"Hola, la computadora no enciende, no sé 
 TK-0312,2026-01-22,Atención al cliente,PC-ATC-08,"Sale pantalla azul al abrir Zoom, no sé qué hacer",Software,Media,93
 TK-0410,2026-01-22,Recepción,PC-REC-10,"El puerto usb no funciona, no sé qué hacer. le pasa a otros compañeros del área.",Hardware,Media,126
 TK-0490,2026-01-22,Almacén,PC-ALM-11,"Hola buen día, se acabó la tinta de la impresora. tengo una entrega hoy.",Impresora,Baja,35
-TK-0538,2026-01-22,Gerencia,PC-GER-07,"Hola buen dia, el sistema de caja esta muy lento hoy x favor",Software,Media,91
+TK-0538,2026-01-22,Gerencia,PC-GER-07,"Hola buen dia, el sistema de caja esta muy lento hoy x favor",Software,Alta,91
 TK-0785,2026-01-22,Gerencia,PC-GER-09,Oye la impresora tiene una luz roja parpadeando desde ayer,Impresora,Media,48
 TK-0024,2026-01-23,Sistemas,PC-SIS-09,Oye la cámara web no funciona. Me urge para el cierre del día. (pitidos al arrancar),Hardware,Alta,128
 TK-0414,2026-01-23,Logística,PC-LOG-08,"Buenas, me pide cambiar la clave y no me deja, es urgente",Acceso / Contraseña,Alta,60
-TK-0470,2026-01-23,Recepción,PC-REC-10,excel no reconoce el archivo (error 1603),Software,Media,104
+TK-0470,2026-01-23,Recepción,PC-REC-10,excel no reconoce el archivo (error 1603),Software,Alta,104
 TK-0272,2026-01-24,Atención al cliente,PC-ATC-02,Oye se escucha un pitido al encender la pc,Hardware,Media,140
 TK-0879,2026-01-24,Atención al cliente,PC-ATC-08,La videollamada se corta por la conexión x favor. No he cambiado nada en mi equipo. (DNS_PROBE_FINISHED_NO_INTERNET),Red / Internet,Media,20
-TK-0309,2026-01-25,RRHH,PC-RRHH-13,"la conexion remota se desconecta sola, gracias. Tengo una entrega hoy.",Red / Internet,Media,17
+TK-0309,2026-01-25,RRHH,PC-RRHH-13,"la conexion remota se desconecta sola, gracias. Tengo una entrega hoy.",Red / Internet,Alta,17
 TK-0605,2026-01-25,Recepción,PC-REC-05,"Hola buen día, se acabó la tinta de la impresoar de nuevo",Impresora,Baja,35
 TK-0749,2026-01-25,Contabilidad,PC-CONT-12,urgente: Teams funciona mal después de la última actualización desde esta mañana. Ya probé apagar y prender. (Error 0x80070005),Software,Alta,110
 TK-0481,2026-01-26,RRHH,PC-RRHH-06,se acabo el toner x favor,Impresora,Baja,34
@@ -89,7 +89,7 @@ TK-0667,2026-01-26,Gerencia,PC-GER-06,"Tengo un problema, no puedo abrir un arch
 TK-0680,2026-01-26,Sistemas,PC-SIS-13,"Hola buen dia, el ventilador de la pc hace ruido (luz de carga apagada)",Hardware,Media,130
 TK-0110,2026-01-27,Ventas,PC-VEN-15,"buenas, mi usuario está bloqueado desde ayer",Acceso / Contraseña,Media,58
 TK-0206,2026-01-27,Almacén,PC-ALM-10,"Hola buen dia, la macro del excel da error x faovr",Software,Media,112
-TK-0373,2026-01-27,RRHH,PC-RRHH-07,"Buenas, la pc no detecta el dicso duro, es urgente. Le pasa a otros companeros del area. (pitidos al arrancar)",Hardware,Alta,123
+TK-0373,2026-01-27,RRHH,PC-RRHH-07,"Buenas, la pc no detecta el dicso duro, es urgente. Le pasa a otros companeros del area. (pitidos al arrancar)",Hardware,Baja,123
 TK-0619,2026-01-27,Ventas,PC-VEN-02,"Tengo un problema, se acabo la tinta de la impresora x favor",Impresora,Baja,35
 TK-0788,2026-01-27,Sistemas,PC-SIS-12,Urgente: no puedo navegar pero el wifi is aparece conectado urgente!!,Red / Internet,Alta,26
 TK-0969,2026-01-27,Almacén,PC-ALM-10,Oye no abre ninguna pagina web,Red / Internet,Media,7
@@ -102,21 +102,21 @@ TK-0037,2026-02-01,Contabilidad,PC-CONT-05,"Hola, necesito acceso al portal de R
 TK-0354,2026-02-01,Gerencia,PC-GER-15,Se acabó el tóner,Impresora,Baja,34
 TK-0416,2026-02-01,Contabilidad,PC-CONT-05,"Hola, la intranet se queda cargando y no avanza de nuevo",Software,Media,100
 TK-0423,2026-02-01,RRHH,PC-RRHH-08,"Buenas, la aplicacion muestra la pantalla en blanco otra vez",Software,Media,105
-TK-0482,2026-02-01,Contabilidad,PC-CONT-14,"Oye no puedo imprimir desde mi celular, gracias",Impresora,Media,50
+TK-0482,2026-02-01,Contabilidad,PC-CONT-14,"Oye no puedo imprimir desde mi celular, gracias",Impresora,Alta,50
 TK-0936,2026-02-01,Ventas,PC-VEN-04,"La red de invitados no funciona, ayuda (ERR_CONNECTION_TIMED_OUT)",Red / Internet,Media,27
 TK-0060,2026-02-02,Atención al cliente,PC-ATC-08,"Se cayo la red en toda cnotabilidad, es urgente",Red / Internet,Alta,23
 TK-0295,2026-02-02,Ventas,PC-VEN-14,Urgente :perdi mi celular y no puedo validar mi acceso desde ayer. tengo una entrega hoy.,Acceso / Contraseña,Alta,74
-TK-0404,2026-02-02,Atención al cliente,PC-ATC-01,"hola buen día, la laptop no carga urgente!!. Empezó después del corte de luz.",Hardware,Alta,122
-TK-0765,2026-02-02,RRHH,PC-RRHH-15,"hola, algunas teclas están pegadas. Empezó después del corte de luz.",Hardware,Media,132
+TK-0404,2026-02-02,Atención al cliente,PC-ATC-01,"hola buen día, la laptop no carga urgente!!. Empezó después del corte de luz.",Hardware,Baja,122
+TK-0765,2026-02-02,RRHH,PC-RRHH-15,"hola, algunas teclas están pegadas. Empezó después del corte de luz.",Hardware,Baja,132
 TK-0376,2026-02-03,RRHH,PC-RRHH-05,Sale un error en la impresora por favor. Me pasó ayer también. (error de papel),Impresora,Media,43
 TK-0016,2026-02-04,Gerencia,PC-GER-14,"Tengo un problema, no reconoce los audifonos x favor",Hardware,Media,131
 TK-0171,2026-02-04,Contabilidad,PC-CONT-08,"Hola, la intranet seq ueda cargando y no avanza, gracias",Software,Media,100
 TK-0173,2026-02-04,Almacén,PC-ALM-09,"Hola buen día, no puedo imprimir desde mi celular, ayuda",Impresora,Media,50
 TK-0458,2026-02-04,Contabilidad,PC-CONT-04,el switch de mi casa no responde otra vez,Red / Internet,Media,22
 TK-0733,2026-02-04,Sistemas,PC-SIS-02,"Hola, no reconoce los audífonos desde esta mañana (mensaje: no boot device)",Hardware,Media,131
-TK-0791,2026-02-04,Almacén,PC-ALM-03,No abre el correo de outlook,Software,Media,109
+TK-0791,2026-02-04,Almacén,PC-ALM-03,No abre el correo de outlook,Software,Baja,109
 TK-0857,2026-02-04,Sistemas,PC-SIS-09,"Olvidé mi contraseña, no sé qué hacer. me urge para el cierre del día.",Acceso / Contraseña,Alta,57
-TK-0946,2026-02-04,Logística,PC-LOG-04,La impresora saca las hojas en blanco urgente!!,Impresora,Alta,31
+TK-0946,2026-02-04,Logística,PC-LOG-04,La impresora saca las hojas en blanco urgente!!,Impresora,Baja,31
 TK-0026,2026-02-05,Logística,PC-LOG-07,Ayuda: no hay internet x favor,Red / Internet,Media,1
 TK-0039,2026-02-05,Ventas,PC-VEN-15,"Mi usuario está bloqueado, gracias. Estoy con un cliente esperando.",Acceso / Contraseña,Alta,58
 TK-0056,2026-02-05,Gerencia,PC-GER-09,Oey mi clave no cumple los requisitos nuevos desde esta mañana,Acceso / Contraseña,Media,82
@@ -129,26 +129,26 @@ TK-0188,2026-02-07,Contabilidad,PC-CONT-02,"tengo un problema, windows no termin
 TK-0493,2026-02-07,Atención al cliente,PC-ATC-01,"Hola buen día, excel funciona mal después de la última actualización, gracias (error 0x80070005)",Software,Media,110
 TK-0715,2026-02-07,Recepción,PC-REC-06,el papel sale arrugado de nuevo,Impresora,Media,49
 TK-0095,2026-02-08,Recepción,PC-REC-08,"Bueans, mi clave no cumple los requisitos nuevos urgente!!",Acceso / Contraseña,Alta,82
-TK-0413,2026-02-08,Logística,PC-LOG-01,Ayuda: la cámara web no funciona (pitidos al arrancar),Hardware,Media,128
+TK-0413,2026-02-08,Logística,PC-LOG-01,Ayuda: la cámara web no funciona (pitidos al arrancar),Hardware,Alta,128
 TK-0963,2026-02-08,RRHH,PC-RRHH-06,"Hola buen día, la cola de impresión está trabada otrav ez",Impresora,Media,41
 TK-0050,2026-02-09,Contabilidad,PC-CONT-15,"hola buen día, me sale un mensaje de que falta una dll desde esta mañana",Software,Media,107
 TK-0256,2026-02-09,RRHH,PC-RRHH-10,"Hola, me pide un token que no tengo. antes funcionaba bien. (aadsts50126)",Acceso / Contraseña,Media,79
 TK-0324,2026-02-09,RRHH,PC-RRHH-13,Ayuda: me pide un token que no tengo x favor,Acceso / Contraseña,Media,79
 TK-0498,2026-02-09,Almacén,PC-ALM-04,Urgente: no puedo exportar el reporte desde la plataforma desde ayer,Software,Alta,106
-TK-0313,2026-02-10,Gerencia,PC-GER-08,No hay conexión con el servidor de archivos,Red / Internet,Media,25
+TK-0313,2026-02-10,Gerencia,PC-GER-08,No hay conexión con el servidor de archivos,Red / Internet,Alta,25
 TK-0514,2026-02-10,Atención al cliente,PC-ATC-06,Oye office funciona mal después de la última actualización,Software,Media,110
 TK-0698,2026-02-10,Atención al cliente,PC-ATC-07,la licencia de Excel ya venció desde esta mañana,Software,Media,92
 TK-0371,2026-02-11,Contabilidad,PC-CONT-12,"Hola buen día,l a cámara web no funciona desde esta mañana. me urge para el cierre del día.",Hardware,Alta,128
 TK-0703,2026-02-12,RRHH,PC-RRHH-11,"Hola, no puedo instalar el antivirus en mi computadora",Software,Baja,86
 TK-0756,2026-02-12,Logística,PC-LOG-02,"tengo un problema, la impresora hace ruido y no jala el papel, no se que hacer",Impresora,Media,39
 TK-0293,2026-02-13,RRHH,PC-RRHH-09,Urgente: chrome no abre,Software,Alta,90
-TK-0391,2026-02-13,Recepción,PC-REC-05,oye mande a imprimir y no sale nada de nuevo,Impresora,Media,54
-TK-0917,2026-02-13,Contabilidad,PC-CONT-08,"Buenas, la computadora se reinicia sola por favor (luz de carga apagada)",Hardware,Media,129
+TK-0391,2026-02-13,Recepción,PC-REC-05,oye mande a imprimir y no sale nada de nuevo,Impresora,Baja,54
+TK-0917,2026-02-13,Contabilidad,PC-CONT-08,"Buenas, la computadora se reinicia sola por favor (luz de carga apagada)",Hardware,Alta,129
 TK-0157,2026-02-14,Recepción,PC-REC-06,La plataforma esta muy lento hoy,Software,Media,91
 TK-0288,2026-02-14,Logística,PC-LOG-04,El monitor del almacén se ve negro desde esta mañana. antes funcionaba bien.,Hardware,Media,133
 TK-0602,2026-02-14,Gerencia,PC-GER-02,"buenas, necesito instalar la impresora en mi pc de nuevo",Impresora,Baja,42
 TK-0668,2026-02-14,Sistemas,PC-SIS-14,"Hola buen día, no me llega internet en mi casa desde ayer",Red / Internet,Media,11
-TK-0044,2026-02-15,Ventas,PC-VEN-08,"Buenas, la pc es queda sin memoria y va muy lenta, ayuda (luz de carga apagada)",Hardware,Media,139
+TK-0044,2026-02-15,Ventas,PC-VEN-08,"Buenas, la pc es queda sin memoria y va muy lenta, ayuda (luz de carga apagada)",Hardware,Alta,139
 TK-0030,2026-02-16,Sistemas,PC-SIS-14,Ayuda: imprime pero cortado a la mitad,Impresora,Media,52
 TK-0130,2026-02-16,Sistemas,PC-SIS-08,"todo va lento por la red, el ping es alto otra vez. Me pasó ayer también.",Red / Internet,Media,13
 TK-0280,2026-02-16,Atención al cliente,PC-ATC-08,Ayuda: la pc no detecta el disco duro desde esta mañana,Hardware,Media,123
@@ -164,7 +164,7 @@ TK-0971,2026-02-18,Ventas,PC-VEN-02,Urgente: la pc de mi casa no prende desde es
 TK-0240,2026-02-19,Recepción,PC-REC-06,"el puerto usb no funciona, es rugente",Hardware,Media,126
 TK-0366,2026-02-19,Contabilidad,PC-CONT-02,"Hola buen dia, aparece un mnesaje de error al iniciar el programa, es urgente",Software,Alta,98
 TK-0447,2026-02-19,RRHH,PC-RRHH-13,Urgente: falta papel y no se como cambiarlod e nuevo,Impresora,Alta,56
-TK-0678,2026-02-19,Logística,PC-LOG-06,La impresora no imprime x favor (código E-04),Impresora,Media,29
+TK-0678,2026-02-19,Logística,PC-LOG-06,La impresora no imprime x favor (código E-04),Impresora,Alta,29
 TK-0069,2026-02-20,Recepción,PC-REC-04,"se escucha un pitido al encender la pc, ayuda. Antes funcionaba bien.",Hardware,Media,140
 TK-0096,2026-02-20,Recepción,PC-REC-10,Ayuda: la computadora hace un ruido fuerte. no he cmabiado nada en mi equipo. (pitidos al arrancar),Hardware,Media,119
 TK-0875,2026-02-20,Almacén,PC-ALM-08,"Buenas, no imprime a doble cara",Impresora,Media,47
@@ -184,13 +184,13 @@ TK-0129,2026-02-25,Logística,PC-LOG-11,Necesito restablceer mi contraseña del 
 TK-0142,2026-02-25,Contabilidad,PC-CONT-09,El wifi está muy lento,Red / Internet,Media,4
 TK-0170,2026-02-25,Gerencia,PC-GER-15,Me pide cambiar la clave y no me deja,Acceso / Contraseña,Media,60
 TK-0469,2026-02-25,Ventas,PC-VEN-12,"Buenas, imprime pero cortado a la mitad (error de papel)",Impresora,Media,52
-TK-0717,2026-02-25,Ventas,PC-VEN-02,"buenas, aparece un mensaje de error al iniciar el programa desde esta mañana (Error 08x0070005)",Software,Media,98
+TK-0717,2026-02-25,Ventas,PC-VEN-02,"buenas, aparece un mensaje de error al iniciar el programa desde esta mañana (Error 08x0070005)",Software,Alta,98
 TK-0302,2026-02-26,RRHH,PC-RRHH-05,"Urgente: la impresora de la tienda no responde, no se que hacer",Impresora,Alta,46
 TK-0611,2026-02-26,RRHH,PC-RRHH-02,Oye me bloquearon la cuenta del dominio otra vez,Acceso / Contraseña,Media,83
 TK-0738,2026-02-26,RRHH,PC-RRHH-02,Ayuda: la app de autenticación no funciona de nuevo,Acceso / Contraseña,Media,73
 TK-0799,2026-02-26,Ventas,PC-VEN-06,"Dice credenciales incorrectas pero la clave es esa, gracias. no he cambiado nada en mi equipo. (usuario inválido)",Acceso / Contraseña,Media,68
 TK-0040,2026-02-27,Recepción,PC-REC-01,"hola, la impresora aparece sin conexión, es urgente",Impresora,Alta,36
-TK-0067,2026-02-27,Logística,PC-LOG-11,"buenas, el antivirus bloquea Teams, gracias",Software,Media,96
+TK-0067,2026-02-27,Logística,PC-LOG-11,"buenas, el antivirus bloquea Teams, gracias",Software,Alta,96
 TK-0219,2026-02-27,Atención al cliente,PC-ATC-13,"tengo un problema, la impresora hace ruido y no jala el papel de nuevo. Antes funcionaba bien.",Impresora,Media,39
 TK-0292,2026-02-27,RRHH,PC-RRHH-14,"Urgente: imprime pero cortado a la mitad, gracias",Impresora,Alta,52
 TK-0629,2026-02-27,Recepción,PC-REC-06,Urgente: la pc se queda sin memoria y va muy lenta urgente!!. Le pasa a otros companeros del area.,Hardware,Alta,139
@@ -215,7 +215,7 @@ TK-0344,2026-03-04,Contabilidad,PC-CONT-13,Ayuda: la impresora no imprime desdea
 TK-0215,2026-03-05,Gerencia,PC-GER-15,"No puedo exportar el reporte desde el sistema de caja, es urgente (Error 0x80070005)",Software,Alta,106
 TK-0684,2026-03-05,Contabilidad,PC-CONT-11,Oye necesito dar de baja el usuario de un ex trabajador de nuevo (aadsts50126),Acceso / Contraseña,Baja,77
 TK-0855,2026-03-05,Recepción,PC-REC-08,"Hola, necesito dar de baja el usuario de un ex trabajador x favor. Estoy con un cliente esperando.",Acceso / Contraseña,Alta,77
-TK-0106,2026-03-06,Sistemas,PC-SIS-04,"hola buen día, no tengo permisos para abrir la carpeta compartida, no sé qué hacer. Me pasó ayer también. (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Media,62
+TK-0106,2026-03-06,Sistemas,PC-SIS-04,"hola buen día, no tengo permisos para abrir la carpeta compartida, no sé qué hacer. Me pasó ayer también. (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Baja,62
 TK-0299,2026-03-06,Gerencia,PC-GER-15,Urgente: la red esta caida urgente!!,Red / Internet,Alta,12
 TK-0522,2026-03-06,Contabilidad,PC-CONT-01,"Buenas, no puedo entrar a mi correo",Acceso / Contraseña,Media,67
 TK-0870,2026-03-06,Sistemas,PC-SIS-14,"buenas, excel funciona mal después de la última actualización desde ayer",Software,Media,110
@@ -250,7 +250,7 @@ TK-0128,2026-03-16,Atención al cliente,PC-ATC-08,Ayuda: salen rayas negras al i
 TK-0396,2026-03-16,Logística,PC-LOG-12,No me llega el codigo de verificacion,Acceso / Contraseña,Media,64
 TK-0461,2026-03-16,Sistemas,PC-SIS-02,Salen rayas negras al imprimir (código E-04),Impresora,Media,32
 TK-0841,2026-03-17,Sistemas,PC-SIS-15,"Tengo un problema, no puedo entrar a la intranet desde el laboratorio, no sé qué hacer (ERR_CONNECTION_TIMED_OUT)",Red / Internet,Media,14
-TK-0958,2026-03-17,Atención al cliente,PC-ATC-11,No me llega internet en recepción urgente!!. Estoy con un cliente esperando.,Red / Internet,Alta,11
+TK-0958,2026-03-17,Atención al cliente,PC-ATC-11,No me llega internet en recepción urgente!!. Estoy con un cliente esperando.,Red / Internet,Media,11
 TK-0053,2026-03-18,Contabilidad,PC-CONT-05,No encuentro la impresora de recepción de nuevo,Impresora,Media,33
 TK-0080,2026-03-18,Almacén,PC-ALM-10,"necesito dar de baja el usuario de un ex trabajador (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Baja,77
 TK-0221,2026-03-19,Ventas,PC-VEN-10,"Buenas, sale pantalla azul al abrir Teams x favor (Error 1603)",Software,Media,93
@@ -262,13 +262,13 @@ TK-0670,2026-03-20,Almacén,PC-ALM-03,oye el papel sale arrugado,Impresora,Media
 TK-0711,2026-03-20,Recepción,PC-REC-11,"oye no me deja entrar al sistema de caja, es urgente (Error 403)",Acceso / Contraseña,Alta,71
 TK-0002,2026-03-21,Atención al cliente,PC-ATC-02,"Tengo un problema, la pc se apaga sola (luz de carga apagada)",Hardware,Media,118
 TK-0012,2026-03-21,Recepción,PC-REC-02,Ayuda: el internet va y viene. Empezo despues del corte de luz.,Red / Internet,Media,24
-TK-0032,2026-03-21,Gerencia,PC-GER-15,"Hola buen día, se cayó la red en toda contabilidad desde esta mañana",Red / Internet,Alta,23
+TK-0032,2026-03-21,Gerencia,PC-GER-15,"Hola buen día, se cayó la red en toda contabilidad desde esta mañana",Red / Internet,Media,23
 TK-0348,2026-03-21,Ventas,PC-VEN-09,"Buenas, el switch de contabilidad no ersponde pfv. Le pasa a otros compañeros del área. (sin acceso a internet)",Red / Internet,Media,22
 TK-0647,2026-03-21,Ventas,PC-VEN-10,"Ayuda: aparece un mensaje de error al iniciar el programa, es urgente",Software,Alta,98
 TK-0704,2026-03-21,Recepción,PC-REC-10,"hola buen día, me pide cambiar la clave y no me deja desde esta mañana. No he cambiado nada en mi equipo. (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Media,60
 TK-0818,2026-03-21,Ventas,PC-VEN-06,oye el cable der ed esta suelto,Red / Internet,Media,18
 TK-0154,2026-03-22,Atención al cliente,PC-ATC-10,"Buenas, el programa pide reiniciar y se vuelve a abrir igual desde ayer (Error 1603)",Software,Media,108
-TK-0510,2026-03-22,Almacén,PC-ALM-02,"necesito dar de baja el usuario de un ex trabajador, es urgente",Acceso / Contraseña,Alta,77
+TK-0510,2026-03-22,Almacén,PC-ALM-02,"necesito dar de baja el usuario de un ex trabajador, es urgente",Acceso / Contraseña,Baja,77
 TK-0622,2026-03-22,Ventas,PC-VEN-03,"Hola, sale un error ala brir el sistema de caja de nuevo (codigo 0xc0000005)",Software,Media,88
 TK-0048,2026-03-23,Ventas,PC-VEN-08,"El cargador no sirv,e ayuda",Hardware,Media,127
 TK-0614,2026-03-23,Almacén,PC-ALM-01,oye la laptop se cayó y no enciende. Estoy con un cliente esperando.,Hardware,Alta,137
@@ -295,20 +295,20 @@ TK-0893,2026-04-02,Almacén,PC-ALM-09,"Tengo un problema, el internet va y viene
 TK-0912,2026-04-02,Gerencia,PC-GER-07,"Tengo un problema, no me llega internet en sala de renuiones, no sé qué hacer. estoy con un cliente esperando.",Red / Internet,Alta,11
 TK-0176,2026-04-03,Ventas,PC-VEN-12,"hola buen dia, dice credenciales incorrectas pero la clave es esa por favor",Acceso / Contraseña,Media,68
 TK-0204,2026-04-03,Logística,PC-LOG-13,"ayuda: el puerto usb no funciona, no sé qué hacer. Me urge para el cierre del día.",Hardware,Alta,126
-TK-0210,2026-04-03,Atención al cliente,PC-ATC-08,Necesito instalar la impresora en mi pc,Impresora,Baja,42
+TK-0210,2026-04-03,Atención al cliente,PC-ATC-08,Necesito instalar la impresora en mi pc,Impresora,Alta,42
 TK-0317,2026-04-03,Sistemas,PC-SIS-06,"buenas, el mouse inalámbrico no conecta pfv. Me pasó ayer también. (pitidos al arrancar)",Hardware,Media,136
-TK-0336,2026-04-03,Recepción,PC-REC-10,"buenas, tood va lento por la red, el ping es alto otra vez",Red / Internet,Media,13
+TK-0336,2026-04-03,Recepción,PC-REC-10,"buenas, tood va lento por la red, el ping es alto otra vez",Red / Internet,Baja,13
 TK-0618,2026-04-03,Gerencia,PC-GER-06,Me bloquearon la cuenta del dominio,Acceso / Contraseña,Media,83
-TK-0780,2026-04-03,Sistemas,PC-SIS-10,Urgente: el escáner no funciona desde esta mañana (código E-04),Impresora,Alta,37
+TK-0780,2026-04-03,Sistemas,PC-SIS-10,Urgente: el escáner no funciona desde esta mañana (código E-04),Impresora,Media,37
 TK-0017,2026-04-04,Almacén,PC-ALM-07,No tengo señal de wifi en recepción x favor,Red / Internet,Media,10
 TK-0051,2026-04-04,Logística,PC-LOG-03,"Buenas, la ocmputadora no enciende por favor",Hardware,Alta,113
 TK-0098,2026-04-04,Recepción,PC-REC-15,No imprime a doble cara,Impresora,Media,47
-TK-0848,2026-04-04,Recepción,PC-REC-10,"Hola buen día, la vpn no me deja conectar, es urgente",Red / Internet,Alta,6
+TK-0848,2026-04-04,Recepción,PC-REC-10,"Hola buen día, la vpn no me deja conectar, es urgente",Red / Internet,Media,6
 TK-0172,2026-04-05,Atención al cliente,PC-ATC-09,"Ayuda: mandé a imprimir y no sale nada, ayuda",Impresora,Media,54
-TK-0360,2026-04-05,Recepción,PC-REC-03,"No puedo subir archivos a la nube, el internet no avanza, es urgente",Red / Internet,Alta,21
+TK-0360,2026-04-05,Recepción,PC-REC-03,"No puedo subir archivos a la nube, el internet no avanza, es urgente",Red / Internet,Baja,21
 TK-0455,2026-04-05,Almacén,PC-ALM-07,Ayuda: no puedo instalar Zoom en mi computadora,Software,Baja,86
-TK-0513,2026-04-05,Contabilidad,PC-CONT-12,"hola, cambiar el cartucho de la impresora por favor. me pasó ayer también.",Impresora,Baja,51
-TK-0913,2026-04-05,Recepción,PC-REC-05,Se cuelga Excel al guardar desde esta mañana,Software,Media,94
+TK-0513,2026-04-05,Contabilidad,PC-CONT-12,"hola, cambiar el cartucho de la impresora por favor. me pasó ayer también.",Impresora,Media,51
+TK-0913,2026-04-05,Recepción,PC-REC-05,Se cuelga Excel al guardar desde esta mañana,Software,Baja,94
 TK-0125,2026-04-06,Recepción,PC-REC-12,necesito acceso a la plataforma de nuevo. antes funcionaba bien.,Acceso / Contraseña,Media,63
 TK-0595,2026-04-06,Logística,PC-LOG-03,oye el internet va y viene,Red / Internet,Media,24
 TK-0735,2026-04-06,RRHH,PC-RRHH-07,Auyda: el cable de red esta suelto otra vez (error 651),Red / Internet,Media,18
@@ -331,7 +331,7 @@ TK-0541,2026-04-13,Gerencia,PC-GER-03,"Hola buen día, necesito acceso a la plaa
 TK-0952,2026-04-13,Contabilidad,PC-CONT-06,Ayuda: se me borro un archivo de excel al cerrar otra vez,Software,Media,111
 TK-0269,2026-04-14,Recepción,PC-REC-09,la vpn no me deja concetar desde ayer,Red / Internet,Media,6
 TK-0939,2026-04-14,Logística,PC-LOG-01,Ayuda: excel se queda congelado,Software,Media,87
-TK-0390,2026-04-15,Ventas,PC-VEN-02,No imprime a doble cara x favor. Ya reinicié y sigue igual. (estado: sin conexión),Impresora,Media,47
+TK-0390,2026-04-15,Ventas,PC-VEN-02,No imprime a doble cara x favor. Ya reinicié y sigue igual. (estado: sin conexión),Impresora,Baja,47
 TK-0071,2026-04-16,Contabilidad,PC-CONT-13,"hola, la pc se queda sin memoria y va muy lenta, ayuda. estoy con un cliente esperando. (mensaje: no boot device)",Hardware,Alta,139
 TK-0160,2026-04-16,Gerencia,PC-GER-05,ayuda: no puedo entrar a mi cuenta desde ayer,Acceso / Contraseña,Media,75
 TK-0827,2026-04-16,Recepción,PC-REC-08,"Hola, los parlantes no suenan urgente!!",Hardware,Alta,125
@@ -339,8 +339,8 @@ TK-0234,2026-04-17,Ventas,PC-VEN-10,"Me pide cambiar la clave y no me deja, no s
 TK-0318,2026-04-17,Logística,PC-LOG-01,"Buenas, sale pantalla azul al abrir Office desde esta mañana",Software,Media,93
 TK-0386,2026-04-17,RRHH,PC-RRHH-01,"hola buen día, no me deja entrar a la intranet (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Media,71
 TK-0763,2026-04-17,Atención al cliente,PC-ATC-08,Urgente: la impresora del laboratorio no responde x favro (codigo e-04),Impresora,Alta,46
-TK-0779,2026-04-17,Recepción,PC-REC-08,Ayuda: la laptop se cayó y no enciende por favor,Hardware,Alta,137
-TK-0810,2026-04-17,Ventas,PC-VEN-04,"Buenas, la impresroa tiene una luz roja parpadeando urgente!!. Antes funcionaba bien.",Impresora,Alta,48
+TK-0779,2026-04-17,Recepción,PC-REC-08,Ayuda: la laptop se cayó y no enciende por favor,Hardware,Baja,137
+TK-0810,2026-04-17,Ventas,PC-VEN-04,"Buenas, la impresroa tiene una luz roja parpadeando urgente!!. Antes funcionaba bien.",Impresora,Baja,48
 TK-0816,2026-04-17,Almacén,PC-ALM-08,"Hola, sin conexión a inetrnet desde esta mañana urgente!!. Me pasó ayer también.",Red / Internet,Alta,15
 TK-0094,2026-04-18,Atención al cliente,PC-ATC-02,"tengo un problema, sale un error al abrir la intranet, no sé qué hacer",Software,Media,88
 TK-0241,2026-04-18,Atención al cliente,PC-ATC-10,"Hola buen día, no puedo entrar a la intranet desde mi casa desde esta mañana",Red / Internet,Media,14
@@ -359,23 +359,23 @@ TK-0693,2026-04-21,Sistemas,PC-SIS-10,"El mouse inalambrico no coencta, gracias"
 TK-0707,2026-04-21,Ventas,PC-VEN-13,"La laptop se calietna mucho, ayuda",Hardware,Media,117
 TK-0343,2026-04-22,Contabilidad,PC-CONT-09,"Buenas, salen rayas negras al imprimir por favor. no he cambiado nada en mi equipo. (codigo e-04)",Impresora,Media,32
 TK-0433,2026-04-22,Contabilidad,PC-CONT-03,Oye la macro del excel da error desde esta manana (Error 1603),Software,Media,112
-TK-0370,2026-04-23,Atención al cliente,PC-ATC-03,"Hola, la impresora imprime caracteres raros. me urge para el cierre del día.",Impresora,Alta,53
+TK-0370,2026-04-23,Atención al cliente,PC-ATC-03,"Hola, la impresora imprime caracteres raros. me urge para el cierre del día.",Impresora,Media,53
 TK-0389,2026-04-23,Ventas,PC-VEN-13,"tengo un problema, aparece un mensaje de error al iniciar el programa desde esta manana. Ya reinicie y sigue igual.",Software,Media,98
 TK-0556,2026-04-23,Sistemas,PC-SIS-10,Sale un error en la impresora desde esta mañana,Impresora,Media,43
 TK-0639,2026-04-23,RRHH,PC-RRHH-14,"Buenas, la impresora de la tienda no responde desde esta manana (estado: sin conexion)",Impresora,Media,46
 TK-0070,2026-04-24,Logística,PC-LOG-10,La compu no enceinde,Hardware,Media,113
-TK-0535,2026-04-24,Almacén,PC-ALM-12,"Buenas, no puedo escanear documentos urgente!!",Impresora,Alta,38
+TK-0535,2026-04-24,Almacén,PC-ALM-12,"Buenas, no puedo escanear documentos urgente!!",Impresora,Media,38
 TK-0557,2026-04-24,Gerencia,PC-GER-15,"l aimpresion sale borrosa, ayuda. Me paso ayer tambien.",Impresora,Media,45
 TK-0679,2026-04-24,Almacén,PC-ALM-15,"El monitor no da imagen, ayuda. Le pasa a otros compañeros del área.",Hardware,Media,120
 TK-0112,2026-04-25,Ventas,PC-VEN-06,urgente: no abre el correo de outlook de nuevo,Software,Alta,109
-TK-0349,2026-04-25,Almacén,PC-ALM-06,"Hola, la impresora imprime caracteres raros otra vez",Impresora,Media,53
+TK-0349,2026-04-25,Almacén,PC-ALM-06,"Hola, la impresora imprime caracteres raros otra vez",Impresora,Baja,53
 TK-0534,2026-04-25,Sistemas,PC-SIS-12,"Hola, la fotocopiadora del almacén no funciona de nuevo",Impresora,Media,44
 TK-0554,2026-04-26,Atención al cliente,PC-ATC-01,Oye necesito instalar teams por favor,Software,Baja,103
 TK-0676,2026-04-26,Gerencia,PC-GER-01,"Tengo un problema,l a vpn no me deja conectar otra vez",Red / Internet,Media,6
 TK-0298,2026-04-27,RRHH,PC-RRHH-04,"Tengo un problema, word no guarda los cambios por favor (codigo 0xc0000005)",Software,Media,99
 TK-0310,2026-04-27,Atención al cliente,PC-ATC-11,"hola, lagunas teclas están pegadas desde ayer",Hardware,Media,132
-TK-0365,2026-04-27,Sistemas,PC-SIS-13,Urgente: no tengo señal de wifi en recepción desde ayer. Ya probé apagar y prender.,Red / Internet,Alta,10
-TK-0424,2026-04-27,Contabilidad,PC-CONT-10,"Hola, fallo la actualizacion del erp, gracias",Software,Media,101
+TK-0365,2026-04-27,Sistemas,PC-SIS-13,Urgente: no tengo señal de wifi en recepción desde ayer. Ya probé apagar y prender.,Red / Internet,Media,10
+TK-0424,2026-04-27,Contabilidad,PC-CONT-10,"Hola, fallo la actualizacion del erp, gracias",Software,Baja,101
 TK-0880,2026-04-27,Almacén,PC-ALM-05,"hola buen dia, la impresora aparece sin conexion, es urgente. ya reinicie  ysigue igual.",Impresora,Alta,36
 TK-0150,2026-04-28,Sistemas,PC-SIS-06,Urgente: el mouse no responde de nuevo,Hardware,Alta,116
 TK-0653,2026-04-28,Gerencia,PC-GER-06,Oye la pc se queda sin memoria y va muy lenta urgente!!,Hardware,Alta,139
@@ -394,7 +394,7 @@ TK-0235,2026-05-03,Atención al cliente,PC-ATC-08,"hola buen dia, la pc se queda
 TK-0563,2026-05-03,Contabilidad,PC-CONT-03,"hola buen día, no puedo conectarme a la red, es urgente. Ya probé apagar y prender. (Error 651)",Red / Internet,Alta,5
 TK-0574,2026-05-03,Ventas,PC-VEN-01,"Tengo un problema, los parlantes no suenan, es urgente. Ya probé apagar y prender.",Hardware,Alta,125
 TK-0236,2026-05-04,RRHH,PC-RRHH-02,"Hola buen día, la impresora del almacén no responde",Impresora,Media,46
-TK-0630,2026-05-04,Recepción,PC-REC-12,"Urgente: la pc de la tienda no prende, es urgente (sin señal en el monitor)",Hardware,Alta,134
+TK-0630,2026-05-04,Recepción,PC-REC-12,"Urgente: la pc de la tienda no prende, es urgente (sin señal en el monitor)",Hardware,Baja,134
 TK-0752,2026-05-04,Recepción,PC-REC-04,Se cayo la red en toda la oficina x favor,Red / Internet,Alta,23
 TK-0972,2026-05-04,Gerencia,PC-GER-03,Ayuda: sin conexion a internet desde esta manana de nuevo,Red / Internet,Media,15
 TK-0161,2026-05-06,Atención al cliente,PC-ATC-03,"Hola, teams no abre x favor (error 1603)",Software,Media,90
@@ -423,16 +423,16 @@ TK-0951,2026-05-11,Gerencia,PC-GER-02,"Buenas, no reconoce los auidfonos x favor
 TK-0421,2026-05-13,Recepción,PC-REC-13,la licencia de AutoCAD ya vencio de nuevo (Error 0x80070005),Software,Media,92
 TK-0191,2026-05-14,Recepción,PC-REC-08,"Oye la app de autenticación no funciona, gracias",Acceso / Contraseña,Media,73
 TK-0193,2026-05-14,Recepción,PC-REC-01,"La impresora hace ruido y no jala el papel, es urgente. Ya reinicié y sigue igual.",Impresora,Alta,39
-TK-0209,2026-05-14,RRHH,PC-RRHH-08,Oye se ve una línea vertical en la pantalla,Hardware,Media,135
+TK-0209,2026-05-14,RRHH,PC-RRHH-08,Oye se ve una línea vertical en la pantalla,Hardware,Alta,135
 TK-0303,2026-05-14,Recepción,PC-REC-13,Ayuda: word no guarda los cambios otra vez. Antes funcionaba bien.,Software,Media,99
-TK-0306,2026-05-14,RRHH,PC-RRHH-06,"Buenas, la cámara web no funciona, ayuda. Ya probé apagar y prender.",Hardware,Media,128
-TK-0755,2026-05-14,Contabilidad,PC-CONT-13,La aplicación muestra la pantalla en blanco desde ayer. ya reinicié y sigue igual.,Software,Media,105
+TK-0306,2026-05-14,RRHH,PC-RRHH-06,"Buenas, la cámara web no funciona, ayuda. Ya probé apagar y prender.",Hardware,Baja,128
+TK-0755,2026-05-14,Contabilidad,PC-CONT-13,La aplicación muestra la pantalla en blanco desde ayer. ya reinicié y sigue igual.,Software,Alta,105
 TK-0789,2026-05-14,Contabilidad,PC-CONT-04,"Buenas, mandé a imprimir y no sale nada",Impresora,Media,54
 TK-0532,2026-05-15,Atención al cliente,PC-ATC-07,Oye no reconoce los audífonos desde esta mañana,Hardware,Media,131
 TK-0822,2026-05-15,Gerencia,PC-GER-15,No me asigna dirección ip desde esta mañana,Red / Internet,Media,19
 TK-0878,2026-05-15,Logística,PC-LOG-03,"Oye la pc de la oficina no prende, es urgente",Hardware,Alta,134
-TK-0905,2026-05-15,RRHH,PC-RRHH-13,Urgente: el monitor de la oficina se ve negrod esde ayer (pitidos al arrancar),Hardware,Alta,133
-TK-0382,2026-05-16,Recepción,PC-REC-02,"ayuda: la impresora de contabilidad no responde, gracias",Impresora,Media,46
+TK-0905,2026-05-15,RRHH,PC-RRHH-13,Urgente: el monitor de la oficina se ve negrod esde ayer (pitidos al arrancar),Hardware,Media,133
+TK-0382,2026-05-16,Recepción,PC-REC-02,"ayuda: la impresora de contabilidad no responde, gracias",Impresora,Alta,46
 TK-0479,2026-05-16,Recepción,PC-REC-14,"Sin conexión a internet desde esta mañana, es urgente (dns_probe_finished_no_internet)",Red / Internet,Alta,15
 TK-0836,2026-05-16,Logística,PC-LOG-03,"buenas, la macro del excel da error. me urge para el cierre del día. (código 0xc0000005)",Software,Alta,112
 TK-0720,2026-05-17,Atención al cliente,PC-ATC-13,"Hola buen día, la app de autenticación no funciona ,gracias",Acceso / Contraseña,Media,73
@@ -452,15 +452,15 @@ TK-0165,2026-05-22,Almacén,PC-ALM-07,Excel se cierra solo de nuevo,Software,Med
 TK-0570,2026-05-22,Atención al cliente,PC-ATC-11,"Hola buen día, se acabó el tóner, no sé qué hacer",Impresora,Baja,34
 TK-0627,2026-05-22,Contabilidad,PC-CONT-02,La cuenta del jefe no deja entrar desde ayer,Acceso / Contraseña,Media,84
 TK-0650,2026-05-22,Contabilidad,PC-CONT-07,"tengo un problema, me sale un mensaje de que falta una ldl otra vez",Software,Media,107
-TK-0090,2026-05-23,Gerencia,PC-GER-07,Urgente: la bateria de la laptop dura muy poco desde esta manana,Hardware,Alta,121
+TK-0090,2026-05-23,Gerencia,PC-GER-07,Urgente: la bateria de la laptop dura muy poco desde esta manana,Hardware,Baja,121
 TK-0426,2026-05-23,Recepción,PC-REC-15,"Oye no puedo conectarme a la red, gracias",Red / Internet,Media,5
-TK-0860,2026-05-23,Atención al cliente,PC-ATC-14,"Hola, no me deja entrar a la intranet, gracias (aadsts50126)",Acceso / Contraseña,Media,71
+TK-0860,2026-05-23,Atención al cliente,PC-ATC-14,"Hola, no me deja entrar a la intranet, gracias (aadsts50126)",Acceso / Contraseña,Alta,71
 TK-0867,2026-05-23,Recepción,PC-REC-05,ayuda: olvide mi contrsaena desde ayer,Acceso / Contraseña,Media,57
 TK-0911,2026-05-23,Ventas,PC-VEN-03,"Hola, necesito crear un usuario para el nuevo trabajador, no sé qué hacer (aadsts50126)",Acceso / Contraseña,Baja,69
-TK-0974,2026-05-23,RRHH,PC-RRHH-08,oye la cuenta del jefe no deja entrar por favor (AADSTS50126),Acceso / Contraseña,Media,84
+TK-0974,2026-05-23,RRHH,PC-RRHH-08,oye la cuenta del jefe no deja entrar por favor (AADSTS50126),Acceso / Contraseña,Alta,84
 TK-0394,2026-05-24,Almacén,PC-ALM-07,La computadora no enciende otra vez. Me urge para el cierre del día. (luz de carga apagada),Hardware,Alta,113
 TK-0083,2026-05-25,Atención al cliente,PC-ATC-13,oye no puedo entrar a la intranet desde la tienda desde esta mañana,Red / Internet,Media,14
-TK-0844,2026-05-26,Contabilidad,PC-CONT-15,"hola, el teclado no escribe algunas letras, no sé qué hacer. Antes funcionaba bien. (mensaje: no boot device)",Hardware,Media,115
+TK-0844,2026-05-26,Contabilidad,PC-CONT-15,"hola, el teclado no escribe algunas letras, no sé qué hacer. Antes funcionaba bien. (mensaje: no boot device)",Hardware,Alta,115
 TK-0933,2026-05-26,Ventas,PC-VEN-07,"Hola buen dia, necesito crear un usuario para el nuevo trabajador desde esta manana",Acceso / Contraseña,Baja,69
 TK-0521,2026-05-27,RRHH,PC-RRHH-04,"tengo un problema, la impresora hace ruido y no jala el papel",Impresora,Media,39
 TK-0552,2026-05-27,RRHH,PC-RRHH-01,salen rayas negras al imprimir. Estoy con un cliente esperando.,Impresora,Alta,32
@@ -468,7 +468,7 @@ TK-0846,2026-05-27,Recepción,PC-REC-01,"Ayuda: sale un error en la impresora, e
 TK-0890,2026-05-27,Gerencia,PC-GER-01,No puedo exportar el reporte desde el sistema de caja urgente!!,Software,Alta,106
 TK-0932,2026-05-27,Logística,PC-LOG-15,El microfono no capta mi voz desde esta manana,Hardware,Media,138
 TK-0189,2026-05-28,Recepción,PC-REC-14,me sale un mensaje de que falta una dll desde esta manana. N ohe cambiado nada en mi equipo.,Software,Media,107
-TK-0357,2026-05-28,Sistemas,PC-SIS-13,Oye mi laptop no detecta ninguna red wifi,Red / Internet,Media,28
+TK-0357,2026-05-28,Sistemas,PC-SIS-13,Oye mi laptop no detecta ninguna red wifi,Red / Internet,Alta,28
 TK-0494,2026-05-28,Atención al cliente,PC-ATC-09,"Oye la videollamada se corta por la conexion, no se que hacer (ERR_CONNECTION_TIMED_OUT)",Red / Internet,Media,20
 TK-0580,2026-05-28,Recepción,PC-REC-09,"la impresora tiene una luz roja parpadeando, es urgente. me urge para el cierre del día.",Impresora,Alta,48
 TK-0213,2026-06-01,Gerencia,PC-GER-14,"Ayuda: on recuerdo mi usuario, es urgente",Acceso / Contraseña,Alta,78
@@ -481,14 +481,14 @@ TK-0916,2026-06-02,Sistemas,PC-SIS-12,"tengo un problema, la impresion sale borr
 TK-0049,2026-06-03,Gerencia,PC-GER-04,"hola, la pantalla de mi laptop papradea, gracias",Hardware,Media,114
 TK-0232,2026-06-03,Almacén,PC-ALM-03,"Buenas, la red está caída, es urgente",Red / Internet,Alta,12
 TK-0588,2026-06-03,Sistemas,PC-SIS-03,"Oye la cuenta del jefe no deja entrar, ayuda",Acceso / Contraseña,Media,84
-TK-0866,2026-06-03,Ventas,PC-VEN-12,ayuda: la pc de recepción no prende (mensaje: no boot device),Hardware,Alta,134
+TK-0866,2026-06-03,Ventas,PC-VEN-12,ayuda: la pc de recepción no prende (mensaje: no boot device),Hardware,Baja,134
 TK-0877,2026-06-03,Ventas,PC-VEN-02,"Buenas, el monitor no da imagen x favor (mensaje: no boot device)",Hardware,Media,120
 TK-0431,2026-06-04,Atención al cliente,PC-ATC-09,"Ayuda: no puedo subir archivos a la nube, el internet no avanza. ya reinicié y sigue igual.",Red / Internet,Media,21
-TK-0528,2026-06-04,Atención al cliente,PC-ATC-02,Se acabó el tóner desed esta mañana,Impresora,Baja,34
+TK-0528,2026-06-04,Atención al cliente,PC-ATC-02,Se acabó el tóner desed esta mañana,Impresora,Media,34
 TK-0675,2026-06-04,RRHH,PC-RRHH-12,"Tengo un problema, mi contraseña caducó",Acceso / Contraseña,Media,70
-TK-0393,2026-06-05,Sistemas,PC-SIS-03,Ayuda: el escaner no funciona desde ayer,Impresora,Media,37
+TK-0393,2026-06-05,Sistemas,PC-SIS-03,Ayuda: el escaner no funciona desde ayer,Impresora,Baja,37
 TK-0769,2026-06-05,Gerencia,PC-GER-01,Word no guarda los cambios de nuevo. Ya reinicié y sigue igual. (código 0xc0000005),Software,Media,99
-TK-0144,2026-06-06,Sistemas,PC-SIS-03,"Urgente: todo va lento por la red, el ping es alto desde esta mañana. no he cambiado nada en mi equipo.",Red / Internet,Alta,13
+TK-0144,2026-06-06,Sistemas,PC-SIS-03,"Urgente: todo va lento por la red, el ping es alto desde esta mañana. no he cambiado nada en mi equipo.",Red / Internet,Baja,13
 TK-0533,2026-06-06,Atención al cliente,PC-ATC-15,"Hola, el monitor de mi casa se ve negro por favor",Hardware,Media,133
 TK-0548,2026-06-06,Contabilidad,PC-CONT-06,Oye el cargador no sirve x favor. antes funcionaba bien.,Hardware,Media,127
 TK-0820,2026-06-06,Almacén,PC-ALM-10,"Tengo un problema, la plataforma se queda cargando y no avanza de nuevo",Software,Media,100
@@ -498,7 +498,7 @@ TK-0259,2026-06-07,RRHH,PC-RRHH-05,"Tengo un problema, no puedo abrir un archivo
 TK-0334,2026-06-07,Sistemas,PC-SIS-08,"hola buen día, la pc de recepción no prende, no sé qué hacer. Le pasa a otros compañeros del área. (mensaje: no boot device)",Hardware,Alta,134
 TK-0558,2026-06-07,Gerencia,PC-GER-06,"Hola buen día, la impresora imprime caracteres raros, no sé qué hacer. Empezó después del corte de luz.",Impresora,Media,53
 TK-0747,2026-06-07,Sistemas,PC-SIS-03,Oye necesito acceso a la itnranet desde esta mañana,Acceso / Contraseña,Media,63
-TK-0864,2026-06-07,Logística,PC-LOG-06,"Hola, no encuentro la impresora de contabilidad desde ayer",Impresora,Media,33
+TK-0864,2026-06-07,Logística,PC-LOG-06,"Hola, no encuentro la impresora de contabilidad desde ayer",Impresora,Alta,33
 TK-0277,2026-06-08,Sistemas,PC-SIS-04,ayuda: la impresora no imprime,Impresora,Media,29
 TK-0714,2026-06-08,Sistemas,PC-SIS-01,urgente: falta papel y no sé cómo cambiarlo (error de papel),Impresora,Alta,56
 TK-0884,2026-06-08,Logística,PC-LOG-10,Urgente: Zoom funciona mal después de la última actualización de nuevo. Ya reinicié y sigue igual. (aplicación dejó de funcionar),Software,Alta,110
@@ -510,7 +510,7 @@ TK-0904,2026-06-10,Ventas,PC-VEN-02,Me sale un mensaje de que falta una dll. ant
 TK-0435,2026-06-11,Sistemas,PC-SIS-07,Ayuda: aparece un mensaje de error al iniciar el programa por favor. Me urge para el cierre del día. (aplicación dejó de funcionar),Software,Alta,98
 TK-0369,2026-06-12,Recepción,PC-REC-03,"Hola, dice credenciales incorrectas pero la clave es esa x favor. Estoy con un cliente esperando.",Acceso / Contraseña,Alta,68
 TK-0074,2026-06-13,Ventas,PC-VEN-08,"Ayuda: se ve una línea vertical en la pantalla, ayuda. empezó después del corte de luz.",Hardware,Media,135
-TK-0201,2026-06-13,Gerencia,PC-GER-07,"Buenas, se cayó la red en toda recepción",Red / Internet,Alta,23
+TK-0201,2026-06-13,Gerencia,PC-GER-07,"Buenas, se cayó la red en toda recepción",Red / Internet,Media,23
 TK-0228,2026-06-13,Atención al cliente,PC-ATC-05,"Hola buen día, el navegador se cierra solo de nuevo",Software,Media,102
 TK-0253,2026-06-14,Almacén,PC-ALM-05,urgente: mi laptop no detecta ninguna red wifi x favor (ERR_CONNECTION_TIMED_OUT),Red / Internet,Alta,28
 TK-0418,2026-06-14,Ventas,PC-VEN-10,"Oye mi usuario esta bloqueado, es urgente",Acceso / Contraseña,Alta,58
@@ -524,14 +524,14 @@ TK-0757,2026-06-17,Atención al cliente,PC-ATC-12,La app de autenticacion no fun
 TK-0087,2026-06-18,RRHH,PC-RRHH-03,"Ayuda: se corta la conexion a cada rato, gracias",Red / Internet,Media,8
 TK-0434,2026-06-18,Almacén,PC-ALM-11,"Tengo un problema, no me asigna dirección ip otra vez",Red / Internet,Media,19
 TK-0436,2026-06-18,Sistemas,PC-SIS-07,"Tengo un problema, mi laptop no detecta ninguna red wifi (sin acceso a internet)",Red / Internet,Media,28
-TK-0463,2026-06-18,Almacén,PC-ALM-03,"Tengo un problema, el papel sale arrugado",Impresora,Media,49
+TK-0463,2026-06-18,Almacén,PC-ALM-03,"Tengo un problema, el papel sale arrugado",Impresora,Baja,49
 TK-0661,2026-06-18,Ventas,PC-VEN-10,"Tengo un problema, no abre ninguna página web x favor. No he cambiado nada en mi equipo.",Red / Internet,Media,7
 TK-0847,2026-06-18,Almacén,PC-ALM-06,"Urgente: se acabó el tóner, gracias",Impresora,Alta,34
 TK-0168,2026-06-19,Contabilidad,PC-CONT-12,ayuda: el programa pide reiniciar y se vuelve a abrir igual,Software,Media,108
 TK-0333,2026-06-19,RRHH,PC-RRHH-15,Oye el papel sale arrugado por favor (error de papel),Impresora,Media,49
 TK-0337,2026-06-19,Contabilidad,PC-CONT-09,No imprime a doble cara desd eayer,Impresora,Media,47
 TK-0551,2026-06-19,Ventas,PC-VEN-03,"El cargador no sirve, no se que hacer",Hardware,Media,127
-TK-0582,2026-06-19,Ventas,PC-VEN-06,"El navegador se cierra solo, es urgente",Software,Alta,102
+TK-0582,2026-06-19,Ventas,PC-VEN-06,"El navegador se cierra solo, es urgente",Software,Media,102
 TK-0136,2026-06-20,RRHH,PC-RRHH-06,"tengo un problema, falta papel y no sé cómo cambiarlo. me urge para el cierre del día.",Impresora,Alta,56
 TK-0379,2026-06-20,Contabilidad,PC-CONT-05,"Tengo un problema, la cuenta del jefe no deja entrar, gracias",Acceso / Contraseña,Media,84
 TK-0569,2026-06-20,Sistemas,PC-SIS-13,"Tengo un problema, necesito actualizar Zoom de nuevo",Software,Baja,89
@@ -553,7 +553,7 @@ TK-0444,2026-06-25,Almacén,PC-ALM-09,Urgente: falló la actualización de la pl
 TK-0907,2026-06-25,Recepción,PC-REC-04,"Hola buen dia, necesito restablecer mi contrasena del ERP, ayuda",Acceso / Contraseña,Media,61
 TK-0260,2026-06-26,RRHH,PC-RRHH-03,"necesito actualizar el antivirus, no sé qué hacer. me urge para el cierre del día.",Software,Alta,89
 TK-0545,2026-06-26,Contabilidad,PC-CONT-08,"Tengo un problema, la impresora de mi casa no responde, es urgente",Impresora,Alta,46
-TK-0623,2026-06-26,Almacén,PC-ALM-01,urgente: los parlantes no suenan desde esta mañana,Hardware,Alta,125
+TK-0623,2026-06-26,Almacén,PC-ALM-01,urgente: los parlantes no suenan desde esta mañana,Hardware,Baja,125
 TK-0826,2026-06-26,Almacén,PC-ALM-09,el monitor de mi casa se ve negro,Hardware,Media,133
 TK-0828,2026-06-26,Contabilidad,PC-CONT-06,"buenas, windows no termina de actualizar urgente!!",Software,Alta,97
 TK-0651,2026-06-27,Almacén,PC-ALM-04,"Hola buen día, no me asigna dirección ip de nuevo (DNS_PROBE_FINISHED_NO_INTERNET)",Red / Internet,Media,19
@@ -578,7 +578,7 @@ TK-0578,2026-07-04,Atención al cliente,PC-ATC-04,"hola buen dia, el microfono n
 TK-0973,2026-07-04,RRHH,PC-RRHH-15,"Urgente: no puedo entrar a la intranet desde mi casa, es urgente",Red / Internet,Alta,14
 TK-0562,2026-07-05,Logística,PC-LOG-08,La impresora no imprime desde esta mañana,Impresora,Media,29
 TK-0285,2026-07-06,Ventas,PC-VEN-12,No puedo escanear documentos x favor,Impresora,Media,38
-TK-0642,2026-07-06,Contabilidad,PC-CONT-13,"tengo un problema, se cayó la red en toda la oficina urgente!! (ERR_CONNECTION_TIMED_OUT)",Red / Internet,Alta,23
+TK-0642,2026-07-06,Contabilidad,PC-CONT-13,"tengo un problema, se cayó la red en toda la oficina urgente!! (ERR_CONNECTION_TIMED_OUT)",Red / Internet,Baja,23
 TK-0947,2026-07-06,Atención al cliente,PC-ATC-13,"hola, me sale acceso denegado de nuevo",Acceso / Contraseña,Media,66
 TK-0042,2026-07-07,Recepción,PC-REC-13,"Hola buen día, la impresora saca las hojas en blanco desde esta mañana. Ya probé apagar y prender.",Impresora,Media,31
 TK-0073,2026-07-08,Gerencia,PC-GER-12,"Tengo un problema, el internet va y viene, es urgente. No he cambiado nada en mi equipo. (ERR_CONNECTION_TIMED_OUT)",Red / Internet,Alta,24
@@ -588,7 +588,7 @@ TK-0023,2026-07-10,Recepción,PC-REC-01,"necesito restablecer mi contrasena de l
 TK-0113,2026-07-10,Atención al cliente,PC-ATC-15,Ayuda: perdí mi celular y no puedo validar mi acceso desde ayer,Acceso / Contraseña,Media,74
 TK-0149,2026-07-10,Atención al cliente,PC-ATC-08,"No puedo entrar a mi cuenta, es urgente. Ya probe apagar y prender.",Acceso / Contraseña,Alta,75
 TK-0152,2026-07-10,Recepción,PC-REC-13,"Oye me sale acceso denegado, no sé qué hacer",Acceso / Contraseña,Media,66
-TK-0340,2026-07-10,Atención al cliente,PC-ATC-15,Urgente: el router tiene la luz roja por favor,Red / Internet,Alta,9
+TK-0340,2026-07-10,Atención al cliente,PC-ATC-15,Urgente: el router tiene la luz roja por favor,Red / Internet,Media,9
 TK-0123,2026-07-11,Gerencia,PC-GER-12,"Hola buen dia, la imrpesora saca las hojas en blanco otra vez",Impresora,Media,31
 TK-0406,2026-07-11,Contabilidad,PC-CONT-07,Urgente: mi contraseña caducó x favor,Acceso / Contraseña,Alta,70
 TK-0610,2026-07-11,Logística,PC-LOG-02,Ayuda: no puedo navegar pero el wifi sí aparece conectado  xfavor (DNS_PROBE_FINISHED_NO_INTERNET),Red / Internet,Media,26
@@ -613,11 +613,11 @@ TK-0015,2026-07-16,Almacén,PC-ALM-13,"Hola buen día, imprime muy lento otra ve
 TK-0025,2026-07-16,Sistemas,PC-SIS-15,Ayuda: se me borro un archivo de excel al cerrar desde esta manana (aplicacion dejo de funcionar),Software,Media,111
 TK-0486,2026-07-16,Contabilidad,PC-CONT-03,"No puedo iniciar sesión desde esta mañana (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Media,59
 TK-0883,2026-07-16,Sistemas,PC-SIS-04,Se cayó la red en toda sala de reuniones x favor. Empezó después del corte de luz. (Error 651),Red / Internet,Alta,23
-TK-0943,2026-07-16,RRHH,PC-RRHH-02,"Hola buen día, Teams se cierra solo",Software,Media,85
+TK-0943,2026-07-16,RRHH,PC-RRHH-02,"Hola buen día, Teams se cierra solo",Software,Baja,85
 TK-0084,2026-07-17,Gerencia,PC-GER-05,Sin conexión a internet desde esta mañana. Ya probé apagar y prender. (sina cceso a internet),Red / Internet,Media,15
 TK-0663,2026-07-17,Contabilidad,PC-CONT-11,Oye la pantalla de mi laptop parpadea otra vez,Hardware,Media,114
 TK-0505,2026-07-19,Contabilidad,PC-CONT-15,"No puedo entrar a mi correo, ayuda",Acceso / Contraseña,Media,67
-TK-0163,2026-07-20,Logística,PC-LOG-01,"Urgente: el mouse inalámbrico no conecta, gracias. ya reinicié y sigue igual. (luz de carga apagada)",Hardware,Alta,136
+TK-0163,2026-07-20,Logística,PC-LOG-01,"Urgente: el mouse inalámbrico no conecta, gracias. ya reinicié y sigue igual. (luz de carga apagada)",Hardware,Media,136
 TK-0205,2026-07-20,Gerencia,PC-GER-11,"Buenas, se me borró un archivo de excel al cerrar otra vez. me pasó ayer también.",Software,Media,111
 TK-0356,2026-07-20,Almacén,PC-ALM-08,ayuda: no me llega el codigo de verificacion de nuevo,Acceso / Contraseña,Media,64
 TK-0656,2026-07-21,Logística,PC-LOG-12,"urgente: la laptop se calienta mucho, ayuda",Hardware,Alta,117
@@ -625,7 +625,7 @@ TK-0218,2026-07-22,Logística,PC-LOG-14,ayuda: el acceso al sistema de ventas di
 TK-0279,2026-07-22,Atención al cliente,PC-ATC-13,"hola buen dia,n o puedo entrar a mi cuenta desde ayer",Acceso / Contraseña,Media,75
 TK-0380,2026-07-22,Contabilidad,PC-CONT-04,oye el escáner no funciona de nuevo,Impresora,Media,37
 TK-0164,2026-07-23,Ventas,PC-VEN-03,Urgente: el monitor no da imagen por favor,Hardware,Alta,120
-TK-0197,2026-07-23,Ventas,PC-VEN-02,"Tengo un problema, la impresora saca las hojas en blanco",Impresora,Media,31
+TK-0197,2026-07-23,Ventas,PC-VEN-02,"Tengo un problema, la impresora saca las hojas en blanco",Impresora,Alta,31
 TK-0419,2026-07-23,Ventas,PC-VEN-14,"Neceisto instalar Excel, gracias (Error 1603)",Software,Baja,103
 TK-0599,2026-07-23,Almacén,PC-ALM-13,Falta papel y no se como cambiarlo,Impresora,Media,56
 TK-0732,2026-07-23,Ventas,PC-VEN-10,"tengo un problema, la computadora se reinicia sola x favor (sin señal en el monitor)",Hardware,Media,129
@@ -641,7 +641,7 @@ TK-0516,2026-07-25,Sistemas,PC-SIS-03,"Hola, no puedo exportar el reporte desde 
 TK-0638,2026-07-25,Logística,PC-LOG-06,"Ayuda: mi contraseña caducó, no sé qué hacer. Antes funcionaba bien.",Acceso / Contraseña,Media,70
 TK-0686,2026-07-25,Gerencia,PC-GER-09,"hloa buen día, el navegador se cierra solo urgente!!",Software,Alta,102
 TK-0132,2026-07-26,Logística,PC-LOG-09,M ebloquearon la cuenta del dominio,Acceso / Contraseña,Media,83
-TK-0264,2026-07-26,Ventas,PC-VEN-07,"Buenas, olvidé mi contraseña urgente!! (Error 403)",Acceso / Contraseña,Alta,57
+TK-0264,2026-07-26,Ventas,PC-VEN-07,"Buenas, olvidé mi contraseña urgente!! (Error 403)",Acceso / Contraseña,Media,57
 TK-0751,2026-07-26,Recepción,PC-REC-03,No hay conexion con el servidor de archivos urgente!!. Empezo depsues del corte de luz.,Red / Internet,Alta,25
 TK-0793,2026-07-27,Logística,PC-LOG-08,el wifi esta muy lento otra vez,Red / Internet,Media,4
 TK-0251,2026-07-28,RRHH,PC-RRHH-05,"Ayuda: se cayó la red en toda contabilidad, no sé qué hcaer",Red / Internet,Alta,23
@@ -668,10 +668,10 @@ TK-0688,2026-08-09,Recepción,PC-REC-08,"Ayuda: no recuerdo mi usuario, no se qu
 TK-0728,2026-08-09,RRHH,PC-RRHH-11,"Todo va lento por la red, el ping es alto, ayuda (error 651)",Red / Internet,Media,13
 TK-0616,2026-08-11,Logística,PC-LOG-13,"Hola buen dia, office se cierra solo desde ayer",Software,Media,85
 TK-0111,2026-08-12,Logística,PC-LOG-14,Oye no puedo abrir un archivo pdf urgente!! (aplicacion dejo de funcionar),Software,Alta,95
-TK-0200,2026-08-12,Recepción,PC-REC-12,Necesito crear un usuario para el nuevo trabajador desde esta manana. Empezo despues del corte de luz.,Acceso / Contraseña,Baja,69
+TK-0200,2026-08-12,Recepción,PC-REC-12,Necesito crear un usuario para el nuevo trabajador desde esta manana. Empezo despues del corte de luz.,Acceso / Contraseña,Media,69
 TK-0417,2026-08-12,Logística,PC-LOG-08,"Hola buen día, la multifuncional no ocpia",Impresora,Media,55
 TK-0625,2026-08-12,Atención al cliente,PC-ATC-06,"buenas, el microfono no capta mi voz. ya probe apagar y pernder.",Hardware,Media,138
-TK-0635,2026-08-12,Contabilidad,PC-CONT-10,El puerto usb no funciona desde ayer,Hardware,Media,126
+TK-0635,2026-08-12,Contabilidad,PC-CONT-10,El puerto usb no funciona desde ayer,Hardware,Alta,126
 TK-0065,2026-08-13,Atención al cliente,PC-ATC-12,"Hola, no puedo navegar pero el wifi sí aparece conectado",Red / Internet,Media,26
 TK-0138,2026-08-13,Gerencia,PC-GER-11,El switch del almacén no responded e nuevo,Red / Internet,Media,22
 TK-0308,2026-08-13,Gerencia,PC-GER-04,"Ayuda: la intranet está muy lento hoy, es urgente. No he cambiado nada en mi equipo.",Software,Alta,91
@@ -683,7 +683,7 @@ TK-0790,2026-08-15,RRHH,PC-RRHH-01,"no resuelve las paginas, creo que es el DNS 
 TK-0859,2026-08-15,Sistemas,PC-SIS-15,Windows no termina de actualizar,Software,Baja,97
 TK-0838,2026-08-16,RRHH,PC-RRHH-15,"tengo un problema, se acabo el toner. Antes funcionaba bien.",Impresora,Baja,34
 TK-0326,2026-08-17,Recepción,PC-REC-09,"urgente: no hay conexión con el servidor de archivos, es urgente",Red / Internet,Alta,25
-TK-0420,2026-08-17,Gerencia,PC-GER-06,"Hola buen dia, no puedo iniciar sesion, no se que hacer (error 403)",Acceso / Contraseña,Media,59
+TK-0420,2026-08-17,Gerencia,PC-GER-06,"Hola buen dia, no puedo iniciar sesion, no se que hacer (error 403)",Acceso / Contraseña,Baja,59
 TK-0529,2026-08-17,Recepción,PC-REC-14,"Hola buen dia, el wifi esta muy lento, ayuda",Red / Internet,Media,4
 TK-0604,2026-08-17,Atención al cliente,PC-ATC-07,"imprime muy lento, es urgente",Impresora,Alta,40
 TK-0833,2026-08-17,RRHH,PC-RRHH-02,ayuda: mi cuenta se bloqueó por intentos fallidos desde esta mañana. Ya probé apagar y prender.,Acceso / Contraseña,Media,65
@@ -700,16 +700,16 @@ TK-0190,2026-08-22,Almacén,PC-ALM-03,"Buenas, los parlantes no suenan desde est
 TK-0311,2026-08-23,Recepción,PC-REC-15,"Urgente: no recuerdo mi usuario otra vez (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Alta,78
 TK-0724,2026-08-23,Logística,PC-LOG-02,Ayuda: Word funciona mal despues de la ultima actualizacion desde ayer. Ya probe apagar y prender.,Software,Media,110
 TK-0223,2026-08-25,Sistemas,PC-SIS-01,la videollamada se corta por la conexión. Le pasa a otros compañeros del área.,Red / Internet,Media,20
-TK-0301,2026-08-25,Contabilidad,PC-CONT-08,"Oye no puedo escanear documentos, es urgente",Impresora,Alta,38
+TK-0301,2026-08-25,Contabilidad,PC-CONT-08,"Oye no puedo escanear documentos, es urgente",Impresora,Baja,38
 TK-0910,2026-08-25,Contabilidad,PC-CONT-14,"Tengo un rpoblema, cambiar el cartucho de la impresora, es urgente",Impresora,Alta,51
 TK-0107,2026-08-26,Atención al cliente,PC-ATC-02,"Urgente: se atasco el papel en la impresora, ayuda. No he cambiado nada en mi equipo.",Impresora,Alta,30
-TK-0230,2026-08-26,Contabilidad,PC-CONT-04,La impresión sale borrosa,Impresora,Media,45
+TK-0230,2026-08-26,Contabilidad,PC-CONT-04,La impresión sale borrosa,Impresora,Baja,45
 TK-0695,2026-08-26,Contabilidad,PC-CONT-05,"Tengo un problema, cambiar el cartucho de la impresora desde ayer. empezó después del corte de luz.",Impresora,Baja,51
 TK-0739,2026-08-26,Contabilidad,PC-CONT-14,"Buenas, no puedo instalar Office en mi computadora por favor. Ya probe apagar y prender.",Software,Baja,86
 TK-0886,2026-08-26,RRHH,PC-RRHH-09,"Tengo un problema, la macro del excel da error de nuevo. Tengo una entrega hoy. (Error 0x80070005)",Software,Media,112
 TK-0543,2026-08-27,Sistemas,PC-SIS-04,Urgente: no puedo conectamre a la red urgente!!,Red / Internet,Alta,5
 TK-0658,2026-08-27,Sistemas,PC-SIS-02,Urgente: la red de invitados no funciona,Red / Internet,Alta,27
-TK-0081,2026-08-28,Ventas,PC-VEN-07,"Tengo un problema, aparece un mensaje de error al iniciar el programa desde esta mañana",Software,Media,98
+TK-0081,2026-08-28,Ventas,PC-VEN-07,"Tengo un problema, aparece un mensaje de error al iniciar el programa desde esta mañana",Software,Alta,98
 TK-0401,2026-08-28,Contabilidad,PC-CONT-05,Urgente: se ve una linea vertical en la pantalla de nuevo. Le pasa a otros companeros del area.,Hardware,Alta,135
 TK-0770,2026-08-28,RRHH,PC-RRHH-08,"Tengo un problema, mi cuenta se bloqueó por intentos fallidos, gracias. Le pasa a otros compañeros del área.",Acceso / Contraseña,Media,65
 TK-0072,2026-09-01,Ventas,PC-VEN-11,No puedo entrar a mi cuenta otra vez,Acceso / Contraseña,Media,75
@@ -731,8 +731,8 @@ TK-0518,2026-09-05,RRHH,PC-RRHH-12,"oye quiero cambiar mis permisos de solo lect
 TK-0519,2026-09-05,Contabilidad,PC-CONT-15,"La impresoar imprime caracteres raros, ayuda",Impresora,Media,53
 TK-0368,2026-09-06,Contabilidad,PC-CONT-12,"Tengo un problema, imprime muy lento por favor",Impresora,Media,40
 TK-0550,2026-09-06,Almacén,PC-ALM-05,"la impresora imprime caracteres raros, no sé qué hacer (error de papel)",Impresora,Media,53
-TK-0592,2026-09-06,RRHH,PC-RRHH-13,"Buenas, algunas teclas setán pegadas (sin señal en el monitor)",Hardware,Media,132
-TK-0601,2026-09-06,Contabilidad,PC-CONT-01,Se corta la conexion a cada rato. no he cambiado nada en mi equipo.,Red / Internet,Media,8
+TK-0592,2026-09-06,RRHH,PC-RRHH-13,"Buenas, algunas teclas setán pegadas (sin señal en el monitor)",Hardware,Alta,132
+TK-0601,2026-09-06,Contabilidad,PC-CONT-01,Se corta la conexion a cada rato. no he cambiado nada en mi equipo.,Red / Internet,Alta,8
 TK-0719,2026-09-06,Logística,PC-LOG-01,No abre ninguna página web x faovr,Red / Internet,Media,7
 TK-0006,2026-09-07,Gerencia,PC-GER-09,"hola, dice credenciales incorrectas pero la clave es esa por favor (usuario inválido)",Acceso / Contraseña,Media,68
 TK-0046,2026-09-07,Almacén,PC-ALM-11,"Tengo un problema, se cuelga Word al guardar desde ayer",Software,Media,94
@@ -757,14 +757,14 @@ TK-0734,2026-09-11,Contabilidad,PC-CONT-06,"Tengo un problema, la pc se apaga so
 TK-0225,2026-09-12,Contabilidad,PC-CONT-06,"No puedo imprimir edsde mi celular, no se que hacer. empezo despues del corte de luz.",Impresora,Media,50
 TK-0713,2026-09-12,Sistemas,PC-SIS-07,"tengo un problema, los parlantes no suenan",Hardware,Media,125
 TK-0809,2026-09-12,Recepción,PC-REC-09,"Tengo un problema, no puedo subir archivos a la nube, el internet no avanza desde esta manana. Me paso ayer tambien.",Red / Internet,Media,21
-TK-0812,2026-09-12,Gerencia,PC-GER-10,"buenas, salen rayas negras al imprimir desde ayer",Impresora,Media,32
+TK-0812,2026-09-12,Gerencia,PC-GER-10,"buenas, salen rayas negras al imprimir desde ayer",Impresora,Alta,32
 TK-0896,2026-09-12,Atención al cliente,PC-ATC-14,"Buenas, el cable de red está suelto, ayuda",Red / Internet,Media,18
-TK-0029,2026-09-13,Recepción,PC-REC-05,"Tengo un problema, no me llega el codigo de verificacion desde ayer",Acceso / Contraseña,Media,64
+TK-0029,2026-09-13,Recepción,PC-REC-05,"Tengo un problema, no me llega el codigo de verificacion desde ayer",Acceso / Contraseña,Alta,64
 TK-0851,2026-09-13,Almacén,PC-ALM-03,"mi contraseña caducó, ayuda (usuario inválido)",Acceso / Contraseña,Media,70
 TK-0861,2026-09-13,Gerencia,PC-GER-12,Oye la impresora hace ruido y no jala el papel de nuevo. Tengo una entrega hoy.,Impresora,Media,39
 TK-0515,2026-09-14,Contabilidad,PC-CONT-15,La red de invitados no funciona otra vez. antes funcionaba bien.,Red / Internet,Media,27
 TK-0626,2026-09-14,Contabilidad,PC-CONT-09,"Buenas, mi cuenta se bloqueó por intentos fallidos urgente!!",Acceso / Contraseña,Alta,65
-TK-0950,2026-09-14,Sistemas,PC-SIS-04,"Hola buen dia, mi usuario esta bloqueado, no se que hacer",Acceso / Contraseña,Media,58
+TK-0950,2026-09-14,Sistemas,PC-SIS-04,"Hola buen dia, mi usuario esta bloqueado, no se que hacer",Acceso / Contraseña,Baja,58
 TK-0035,2026-09-15,Logística,PC-LOG-03,"Sin conexion a internet desde seta manana, es urgente",Red / Internet,Alta,15
 TK-0041,2026-09-15,Logística,PC-LOG-09,"Oye no resuelve las páginas, creo que es el DNS",Red / Internet,Media,16
 TK-0155,2026-09-15,RRHH,PC-RRHH-08,Ayuda: word no guarda los cambios x favor,Software,Media,99
@@ -783,13 +783,13 @@ TK-0536,2026-09-17,Ventas,PC-VEN-02,"Hola, el ventilador de la pc hace ruido des
 TK-0547,2026-09-17,Almacén,PC-ALM-05,"Hola, necesito permisos de administrador en mi equipo, es urgente (Error 403)",Acceso / Contraseña,Alta,81
 TK-0613,2026-09-17,Recepción,PC-REC-15,Urgente: el acceso a la plataforma dice que no estoy autorizado urgente!!,Acceso / Contraseña,Alta,80
 TK-0637,2026-09-17,Recepción,PC-REC-06,"Hola buen día, no hay internet. Me pasó ayer también.",Red / Internet,Media,1
-TK-0786,2026-09-17,RRHH,PC-RRHH-07,"Hola, no abre el correo de outlook urgente!!. Antes funcionaba bien. (aplicacion dejo de funcionar)",Software,Alta,109
+TK-0786,2026-09-17,RRHH,PC-RRHH-07,"Hola, no abre el correo de outlook urgente!!. Antes funcionaba bien. (aplicacion dejo de funcionar)",Software,Media,109
 TK-0835,2026-09-17,Atención al cliente,PC-ATC-02,"hola buen día, el router tiene la luz roja",Red / Internet,Media,9
 TK-0427,2026-09-18,Gerencia,PC-GER-03,Urgente: no puedo instalra AutoCAD en mi compu,Software,Alta,86
 TK-0495,2026-09-18,Recepción,PC-REC-09,"ayuda: necesito crear un usuario para el nuevo trabajador, ayuda",Acceso / Contraseña,Baja,69
 TK-0723,2026-09-18,Sistemas,PC-SIS-15,"Urgente: mi clave no cumple los rqeuisitos nuevos, ayuda (usuario inválido)",Acceso / Contraseña,Alta,82
 TK-0124,2026-09-19,Contabilidad,PC-CONT-04,"hola bune dia, se acabo el toner (estado: sin conexion)",Impresora,Baja,34
-TK-0271,2026-09-19,Contabilidad,PC-CONT-03,La impresora tiene una luz roja parpadeando desde ayer,Impresora,Media,48
+TK-0271,2026-09-19,Contabilidad,PC-CONT-03,La impresora tiene una luz roja parpadeando desde ayer,Impresora,Baja,48
 TK-0655,2026-09-19,Ventas,PC-VEN-14,urgente: se me borro un archivo de excel al cerrar otra vez. Ya reinicie y sigue igual.,Software,Alta,111
 TK-0702,2026-09-19,Sistemas,PC-SIS-15,"buenas, la licencia de Teams ya venció, ayuda (Error 1603)",Software,Media,92
 TK-0718,2026-09-20,Ventas,PC-VEN-14,"El mouse inalámbrico no conecta, gracias (sin señal en el monitor)",Hardware,Media,136
@@ -799,7 +799,7 @@ TK-0586,2026-09-22,Gerencia,PC-GER-11,"Hola, mi laptop no detecta ninguna red wi
 TK-0775,2026-09-22,Contabilidad,PC-CONT-04,Urgente: imprime pero cotrado a la mitad,Impresora,Alta,52
 TK-0962,2026-09-22,Sistemas,PC-SIS-10,"tengo un problema, la impresora tiene una luz roja parpadeando urgente!!",Impresora,Alta,48
 TK-0307,2026-09-23,Atención al cliente,PC-ATC-02,"Oye el papel sale arrugado, es urgente. Tengo una entrega hoy.",Impresora,Alta,49
-TK-0472,2026-09-23,Recepción,PC-REC-01,no puedo entrar a mi cuenta desde esta mañana,Acceso / Contraseña,Media,75
+TK-0472,2026-09-23,Recepción,PC-REC-01,no puedo entrar a mi cuenta desde esta mañana,Acceso / Contraseña,Alta,75
 TK-0502,2026-09-23,Almacén,PC-ALM-14,"Tengo un prolbema, imprime muy lento",Impresora,Media,40
 TK-0649,2026-09-23,Logística,PC-LOG-02,Ayuda: la pc no detecta el disco duro x favor,Hardware,Media,123
 TK-0690,2026-09-23,Sistemas,PC-SIS-15,La red está caída por favor. Empezó después del corte de luz.,Red / Internet,Alta,12
@@ -813,7 +813,7 @@ TK-0506,2026-09-25,Gerencia,PC-GER-07,No puedo instalar AutoCAD en mi computador
 TK-0643,2026-09-25,Atención al cliente,PC-ATC-01,Oye la laptop se cayó y no enciende,Hardware,Alta,137
 TK-0402,2026-09-26,Contabilidad,PC-CONT-02,Sale un error al abrir el ERP urgente!!,Software,Alta,88
 TK-0525,2026-09-26,Recepción,PC-REC-02,"buenas, sale pantalla azul al abrir Office x favor (aplicación dejó de funcionar)",Software,Media,93
-TK-0266,2026-09-27,Atención al cliente,PC-ATC-08,Oye no puedo conectarme a la red urgente!! (error 651),Red / Internet,Alta,5
+TK-0266,2026-09-27,Atención al cliente,PC-ATC-08,Oye no puedo conectarme a la red urgente!! (error 651),Red / Internet,Baja,5
 TK-0282,2026-09-27,Ventas,PC-VEN-11,urgente: word no guarda los cambios x favor. Me pasó ayer también.,Software,Alta,99
 TK-0694,2026-09-27,Ventas,PC-VEN-04,Oye la aplicacion muestra la pantalla en blanco por favor. Le pasa a otros companeros del area.,Software,Media,105
 TK-0194,2026-09-28,Atención al cliente,PC-ATC-04,me bloquearon la cuenta del dominio urgente!!,Acceso / Contraseña,Alta,83
@@ -834,7 +834,7 @@ TK-0192,2026-10-04,Gerencia,PC-GER-15,"Hola buen día, la cuenta del jefe no dea
 TK-0237,2026-10-04,RRHH,PC-RRHH-08,no tengo senal de wifi en mi csaa,Red / Internet,Media,10
 TK-0483,2026-10-04,Sistemas,PC-SIS-13,"hola, imrpime muy lento, es urgente",Impresora,Alta,40
 TK-0043,2026-10-05,Atención al cliente,PC-ATC-04,"Buenas, sale pantalla azul al abirr chrome",Software,Media,93
-TK-0214,2026-10-05,Almacén,PC-ALM-12,"Tengo un problema, el internet va y viene dsede ayer",Red / Internet,Media,24
+TK-0214,2026-10-05,Almacén,PC-ALM-12,"Tengo un problema, el internet va y viene dsede ayer",Red / Internet,Baja,24
 TK-0462,2026-10-05,Gerencia,PC-GER-14,"me pide un token que no tengo. Estoy con un cliente esperando. (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Alta,79
 TK-0001,2026-10-06,Recepción,PC-REC-04,"Tengo un problema, la camara web no funciona",Hardware,Media,128
 TK-0681,2026-10-06,Gerencia,PC-GER-09,Ayuda: no puedo escanear documentos otra vez,Impresora,Media,38
@@ -843,7 +843,7 @@ TK-0408,2026-10-07,Sistemas,PC-SIS-03,Cambiar el cartucho de la impresora urgent
 TK-0319,2026-10-08,Sistemas,PC-SIS-09,"Hola, el teclado no escribe algunas letras",Hardware,Media,115
 TK-0584,2026-10-08,Recepción,PC-REC-09,Ayuda: la red esta caida por favor,Red / Internet,Alta,12
 TK-0634,2026-10-08,Contabilidad,PC-CONT-04,Ayuda: mi laptop no detecta ninguna red wifi .Le pasa a otros compañeros del área.,Red / Internet,Media,28
-TK-0760,2026-10-08,Gerencia,PC-GER-07,"Hola buen día, se atascó el papel en la impresora, ayuda. Empezó después del corte de luz.",Impresora,Media,30
+TK-0760,2026-10-08,Gerencia,PC-GER-07,"Hola buen día, se atascó el papel en la impresora, ayuda. Empezó después del corte de luz.",Impresora,Baja,30
 TK-0903,2026-10-08,Almacén,PC-ALM-03,"hola buen día, l apc se apaga sola desde esta mañana (luz de carga apagada)",Hardware,Media,118
 TK-0648,2026-10-09,Sistemas,PC-SIS-15,"oye todo va lento por la red, el ping es alto por favor. Empezó después del corte de luz.",Red / Internet,Media,13
 TK-0803,2026-10-09,Sistemas,PC-SIS-10,"Hola buen dia, me sale acceso denegado po rfavor. Me urge para el cierre del dia.",Acceso / Contraseña,Alta,66
@@ -866,14 +866,14 @@ TK-0808,2026-10-13,Logística,PC-LOG-04,ayuda: la batería de la laptop dura muy
 TK-0926,2026-10-13,RRHH,PC-RRHH-05,"buenas, el ventilador de la pc hace ruido por favor",Hardware,Media,130
 TK-0005,2026-10-14,RRHH,PC-RRHH-08,No puedo entrar a mi cuenta desde ayer,Acceso / Contraseña,Media,75
 TK-0141,2026-10-14,Almacén,PC-ALM-05,La licencia de Word ya venció. Antes funcionaba bien.,Software,Media,92
-TK-0437,2026-10-14,Logística,PC-LOG-15,"tengo un problema, el wifi no conecta otra vez (DNS_PROBE_FINISHED_NO_INTERNET)",Red / Internet,Media,3
+TK-0437,2026-10-14,Logística,PC-LOG-15,"tengo un problema, el wifi no conecta otra vez (DNS_PROBE_FINISHED_NO_INTERNET)",Red / Internet,Baja,3
 TK-0590,2026-10-14,Sistemas,PC-SIS-08,Ayuda: teams funciona mal despues de la ultima actualizacion de nuevo,Software,Media,110
 TK-0915,2026-10-14,Atención al cliente,PC-ATC-06,Urgente: falló la actualización del erp,Software,Alta,101
-TK-0297,2026-10-15,Contabilidad,PC-CONT-01,No me llega el código de verificación x favor,Acceso / Contraseña,Media,64
+TK-0297,2026-10-15,Contabilidad,PC-CONT-01,No me llega el código de verificación x favor,Acceso / Contraseña,Alta,64
 TK-0460,2026-10-15,RRHH,PC-RRHH-12,"Mi contraseña caducó, no sé qué hacer. Antes funcionaba bien. (usuario inávlido)",Acceso / Contraseña,Media,70
 TK-0924,2026-10-15,Recepción,PC-REC-15,El monitor de mi casa se ve negro por favor,Hardware,Media,133
 TK-0167,2026-10-17,Logística,PC-LOG-12,No puedo abrir un archivo pdf otra vez,Software,Media,95
-TK-0709,2026-10-17,RRHH,PC-RRHH-09,Urgente: Chrome no abre de nuevo,Software,Alta,90
+TK-0709,2026-10-17,RRHH,PC-RRHH-09,Urgente: Chrome no abre de nuevo,Software,Media,90
 TK-0196,2026-10-18,Atención al cliente,PC-ATC-15,"Hola, la multifuncional no copia otra vez (Error 0x00000709)",Impresora,Media,55
 TK-0316,2026-10-18,Ventas,PC-VEN-10,"ayuda: no puedo entrar a mi correo, es urgente. Empezó después del corte de luz. (usuario inválido)",Acceso / Contraseña,Alta,67
 TK-0400,2026-10-18,RRHH,PC-RRHH-03,El microfono no capta mi voz urgente!!. No he cambiado nada en mi equipo.,Hardware,Alta,138
@@ -883,16 +883,16 @@ TK-0122,2026-10-19,Atención al cliente,PC-ATC-05,"Buenas, cambiar el cartucho d
 TK-0195,2026-10-19,Gerencia,PC-GER-14,se cuelga Chrome al guardar de nuevo. No he cambiado nada en mi equipo.,Software,Media,94
 TK-0452,2026-10-19,Logística,PC-LOG-02,"No hay conexión con el servidor de archivos, no sé qué hacer. Antes funcionaba bien. (sin acceso a internet)",Red / Internet,Media,25
 TK-0367,2026-10-20,Gerencia,PC-GER-04,No puedo exportar el reporte desde el sistema de ventas. me pasó ayer también.,Software,Media,106
-TK-0381,2026-10-20,Recepción,PC-REC-09,No rceuerdo mi usuario de nuevo (AADSTS50126),Acceso / Contraseña,Media,78
+TK-0381,2026-10-20,Recepción,PC-REC-09,No rceuerdo mi usuario de nuevo (AADSTS50126),Acceso / Contraseña,Alta,78
 TK-0517,2026-10-20,Contabilidad,PC-CONT-06,"Hola, no puedo entrar a la intranet desde contabilidad. Tengo una entrega hoy. (ERR_CONNECTION_TIMED_OUT)",Red / Internet,Media,14
 TK-0657,2026-10-20,Gerencia,PC-GER-06,"Hola buen día, la laptop se calienta mucho desde seta mañana",Hardware,Media,117
-TK-0671,2026-10-20,Almacén,PC-ALM-06,"Hola buen daí, se cayó el internet",Red / Internet,Media,2
+TK-0671,2026-10-20,Almacén,PC-ALM-06,"Hola buen daí, se cayó el internet",Red / Internet,Alta,2
 TK-0328,2026-10-21,Recepción,PC-REC-14,"El sistema de caja esta muy lento hoy, es urgente. Empezo despues del corte de luz.",Software,Alta,91
 TK-0474,2026-10-21,Atención al cliente,PC-ATC-01,"Tengo un problema, ya no me deja inrgesar x favor",Acceso / Contraseña,Media,76
 TK-0564,2026-10-22,Recepción,PC-REC-01,Ayuda: no hay internet,Red / Internet,Media,1
 TK-0399,2026-10-23,Contabilidad,PC-CONT-11,Se corta la conexión a cada rato x favor,Red / Internet,Media,8
-TK-0477,2026-10-23,Recepción,PC-REC-14,"Necesito dar de baja el usuario de un ex trabajador, no sé qué hacer",Acceso / Contraseña,Baja,77
-TK-0740,2026-10-23,Gerencia,PC-GER-10,"hola buen día, la computadora hace un ruido fuerte, es urgente. Estoy con un cliente esperando.",Hardware,Alta,119
+TK-0477,2026-10-23,Recepción,PC-REC-14,"Necesito dar de baja el usuario de un ex trabajador, no sé qué hacer",Acceso / Contraseña,Media,77
+TK-0740,2026-10-23,Gerencia,PC-GER-10,"hola buen día, la computadora hace un ruido fuerte, es urgente. Estoy con un cliente esperando.",Hardware,Media,119
 TK-0257,2026-10-24,Ventas,PC-VEN-12,"mi cuenta se bloqueó por intentos afllidos, gracias",Acceso / Contraseña,Media,65
 TK-0162,2026-10-25,Ventas,PC-VEN-08,"buenas, excel no reconoce el archivo otra vez",Software,Media,104
 TK-0745,2026-10-25,Sistemas,PC-SIS-09,Ayuda: la macro del xecel da error x favor. Ya probé apagar y prender.,Software,Media,112
@@ -910,14 +910,14 @@ TK-0139,2026-11-04,Gerencia,PC-GER-15,Oye me sale acceso denegado urgente!!. me 
 TK-0682,2026-11-04,Almacén,PC-ALM-14,"Hola, no puedo imprimir desde mi celular desde ayer. Empezó después del corte de luz.",Impresora,Media,50
 TK-0705,2026-11-04,RRHH,PC-RRHH-05,"Hola buen dia, el mouse no responde por favor",Hardware,Media,116
 TK-0930,2026-11-04,Gerencia,PC-GER-01,"Tengo un problema,e l router tiene la luz roja, ayuda",Red / Internet,Media,9
-TK-0782,2026-11-05,Atención al cliente,PC-ATC-03,"tengo un problema, la pantalla de mi laptop parpadea otra vez",Hardware,Media,114
-TK-0888,2026-11-05,Contabilidad,PC-CONT-07,"Hola buen día, no tengo permisos para abrir la carpeta compartida de nuevo. ya reniicié y sigue igual. (aadsts50126)",Acceso / Contraseña,Media,62
+TK-0782,2026-11-05,Atención al cliente,PC-ATC-03,"tengo un problema, la pantalla de mi laptop parpadea otra vez",Hardware,Baja,114
+TK-0888,2026-11-05,Contabilidad,PC-CONT-07,"Hola buen día, no tengo permisos para abrir la carpeta compartida de nuevo. ya reniicié y sigue igual. (aadsts50126)",Acceso / Contraseña,Baja,62
 TK-0140,2026-11-06,Sistemas,PC-SIS-15,"Hola ,necesito acceso al portal de rrhh, ayuda. antes funcionaba bien.",Acceso / Contraseña,Media,63
 TK-0289,2026-11-06,Sistemas,PC-SIS-07,El wifi no conecta desde ayer,Red / Internet,Media,3
 TK-0696,2026-11-06,Almacén,PC-ALM-02,"el acceso al sistema de ventas dice que no estoy autorizado, es urgente. Empezó después del corte de luz.",Acceso / Contraseña,Alta,80
 TK-0783,2026-11-06,RRHH,PC-RRHH-12,"oye la licencia de Office ya venció, gracias (aplicación dejó de funcionar)",Software,Media,92
 TK-0596,2026-11-07,Logística,PC-LOG-05,Dice credenciales incorrectas pero la clave es esa desde ayer,Acceso / Contraseña,Media,68
-TK-0664,2026-11-07,Contabilidad,PC-CONT-06,Oyee xcel no reconoce el archivo de nuevo,Software,Media,104
+TK-0664,2026-11-07,Contabilidad,PC-CONT-06,Oyee xcel no reconoce el archivo de nuevo,Software,Alta,104
 TK-0872,2026-11-07,Contabilidad,PC-CONT-14,"Se ve una línea vertical en la pantalla, es urgente",Hardware,Alta,135
 TK-0957,2026-11-07,Atención al cliente,PC-ATC-07,"Hola, se me borró un archivo de excel al cerrar x favor. Me urge para el cierre del día.",Software,Alta,111
 TK-0166,2026-11-08,Contabilidad,PC-CONT-01,no pudeo imprimir desde mi celular,Impresora,Media,50
@@ -932,7 +932,7 @@ TK-0889,2026-11-09,Recepción,PC-REC-01,"Tengo un problema, la vpn no me deja co
 TK-0585,2026-11-10,Gerencia,PC-GER-13,"Buenas, la impresora tiene una luz roja parpadeando",Impresora,Media,48
 TK-0736,2026-11-10,Ventas,PC-VEN-07,"Necesito permisos de administrador en mi equipo, gracias. ya probe apagar y prender.",Acceso / Contraseña,Baja,81
 TK-0068,2026-11-11,Gerencia,PC-GER-12,"hola, no puedo iniciar sesión de nuevo",Acceso / Contraseña,Media,59
-TK-0143,2026-11-11,Logística,PC-LOG-05,"Tengo un problema, el escáner no funciona",Impresora,Media,37
+TK-0143,2026-11-11,Logística,PC-LOG-05,"Tengo un problema, el escáner no funciona",Impresora,Alta,37
 TK-0327,2026-11-11,RRHH,PC-RRHH-04,"Tengo un problema, on me deja entrar al correo (usuario inválido)",Acceso / Contraseña,Media,71
 TK-0199,2026-11-12,Ventas,PC-VEN-04,"Hola, la impresora hace ruido y no jaal el papel. antes funcionaba bien.",Impresora,Media,39
 TK-0830,2026-11-12,Recepción,PC-REC-13,oye word se cierra solo otra vez,Software,Media,85
@@ -963,13 +963,13 @@ TK-0511,2026-11-22,RRHH,PC-RRHH-09,La multifuncional no copia desde esta mañana
 TK-0863,2026-11-22,Atención al cliente,PC-ATC-06,"La cola de impresión está trabada, ayuda",Impresora,Media,41
 TK-0949,2026-11-22,Atención al cliente,PC-ATC-07,Oye no puedo entrar a mi correo por favor. No he cambiado nada en mi equipo.,Acceso / Contraseña,Media,67
 TK-0322,2026-11-23,Recepción,PC-REC-06,"buenas, nop uedo entrar a la intranet desde sala de reuniones. ya probé apagar y prender.",Red / Internet,Media,14
-TK-0673,2026-11-23,Contabilidad,PC-CONT-11,"Quiero cambiar mis permisos de solo lectura a edición, gracias. Ya probé apagar y prender. (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Baja,72
+TK-0673,2026-11-23,Contabilidad,PC-CONT-11,"Quiero cambiar mis permisos de solo lectura a edición, gracias. Ya probé apagar y prender. (cuenta bloqueada, evento 4740)",Acceso / Contraseña,Media,72
 TK-0862,2026-11-23,Atención al cliente,PC-ATC-05,"Oye sale un error en la impresora, gracias. me urge para el cierre del día. (error de papel)",Impresora,Alta,43
-TK-0575,2026-11-24,Contabilidad,PC-CONT-08,Ayuda: cambiar el cartucho de la impresora urgente!!,Impresora,Alta,51
+TK-0575,2026-11-24,Contabilidad,PC-CONT-08,Ayuda: cambiar el cartucho de la impresora urgente!!,Impresora,Baja,51
 TK-0466,2026-11-25,Sistemas,PC-SIS-13,"Hola buen día, no puedo abrir un archivo pdf, es urgente",Software,Alta,95
-TK-0109,2026-11-26,RRHH,PC-RRHH-01,"Hola, la cuenta del jefe no deja entrar (AADSTS51026)",Acceso / Contraseña,Media,84
-TK-0227,2026-11-26,RRHH,PC-RRHH-04,oye se rompio la pantalla desde ayer,Hardware,Media,124
+TK-0109,2026-11-26,RRHH,PC-RRHH-01,"Hola, la cuenta del jefe no deja entrar (AADSTS51026)",Acceso / Contraseña,Baja,84
+TK-0227,2026-11-26,RRHH,PC-RRHH-04,oye se rompio la pantalla desde ayer,Hardware,Alta,124
 TK-0970,2026-11-26,RRHH,PC-RRHH-12,"Se rompio la pantalla, gracias",Hardware,Media,124
-TK-0856,2026-11-27,RRHH,PC-RRHH-06,No abre ninguna pagina web urgente!!,Red / Internet,Alta,7
-TK-0238,2026-11-28,Contabilidad,PC-CONT-07,El monitor no da imagen por favor,Hardware,Media,120
-TK-0967,2026-11-28,Atención al cliente,PC-ATC-07,"Hola buen dia, sale un error al abrir la intranet, no se que hacer (codigo 0xc0000005)",Software,Media,88
+TK-0856,2026-11-27,RRHH,PC-RRHH-06,No abre ninguna pagina web urgente!!,Red / Internet,Media,7
+TK-0238,2026-11-28,Contabilidad,PC-CONT-07,El monitor no da imagen por favor,Hardware,Baja,120
+TK-0967,2026-11-28,Atención al cliente,PC-ATC-07,"Hola buen dia, sale un error al abrir la intranet, no se que hacer (codigo 0xc0000005)",Software,Alta,88

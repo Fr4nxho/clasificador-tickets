@@ -125,13 +125,21 @@ def con_ruido(t):
     return t
 
 
+RNG_PRIORIDAD = random.Random(99)  # generador aparte: así los textos no cambian al ajustar prioridades
+
+
 def prioridad(texto, categoria):
+    """Prioridad simulada: reglas por palabras clave + 12% de ruido (como el criterio humano, que no es perfecto)."""
     t = sin_tildes(texto.lower())
     if any(p in t for p in ("urgente", "toda ", "caida", "no enciende", "no prende", "cliente esperando", "cierre")):
-        return "Alta"
-    if any(p in t for p in ("instalar", "tinta", "toner", "cartucho", "actualizar", "permisos de", "baja")):
-        return "Baja"
-    return "Media"
+        nivel = "Alta"
+    elif any(p in t for p in ("instalar", "tinta", "toner", "cartucho", "actualizar", "permisos de", "baja")):
+        nivel = "Baja"
+    else:
+        nivel = "Media"
+    if RNG_PRIORIDAD.random() < 0.12:
+        nivel = RNG_PRIORIDAD.choice([n for n in ("Alta", "Media", "Baja") if n != nivel])
+    return nivel
 
 
 def main():

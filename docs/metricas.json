@@ -1,12 +1,22 @@
 {
-  "precision": 0.7772,
   "n_tickets": 974,
   "n_frases_base": 140,
-  "por_categoria": {
-    "Acceso / Contraseña": 0.789,
-    "Hardware": 0.806,
-    "Impresora": 0.77,
-    "Red / Internet": 0.723,
-    "Software": 0.795
+  "categoria": {
+    "precision": 0.7772,
+    "f1_por_clase": {
+      "Acceso / Contraseña": 0.789,
+      "Hardware": 0.806,
+      "Impresora": 0.77,
+      "Red / Internet": 0.723,
+      "Software": 0.795
+    }
+  },
+  "prioridad": {
+    "precision": 0.8275,
+    "f1_por_clase": {
+      "Alta": 0.816,
+      "Baja": 0.413,
+      "Media": 0.885
+    }
   }
 }
