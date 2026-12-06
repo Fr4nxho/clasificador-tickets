@@ -1,0 +1,4 @@
+Modelo,Precisión media,Desviación
+Regresión logística,77.7%,6.7%
+Naive Bayes,75.3%,8.2%
+SVM lineal,79.5%,7.3%
