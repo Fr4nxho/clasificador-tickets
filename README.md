@@ -6,6 +6,16 @@ Software o Hardware**.
 
 Es ligero: entrena en segundos, usa solo CPU y no necesita internet ni GPU.
 
+## Capturas
+
+**En la terminal**
+
+![Clasificación desde la terminal](docs/terminal.png)
+
+**En la web (Streamlit)**
+
+![Interfaz web con Streamlit](docs/web.png)
+
 ## Cómo funciona
 
 1. Se leen tickets de ejemplo (`datos/tickets.csv`).
