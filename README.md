@@ -36,7 +36,7 @@ pip install --no-cache-dir -r requirements.txt
 ```powershell
 python entrenar.py
 python clasificar.py "La impresora de recepción no imprime"
-streamlit run app.py        # versión web (opcional)
+streamlit run app.py        
 ```
 
 ## Estructura
