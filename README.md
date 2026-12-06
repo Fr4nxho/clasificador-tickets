@@ -6,6 +6,10 @@ o Hardware**, y sugiere una **prioridad** (alta, media o baja). Incluye evaluaci
 comparación de modelos, historial en base de datos (SQLite), una web con Streamlit y pruebas
 automáticas.
 
+**Demo en vivo:** [clasificador-tickets.streamlit.app](https://clasificador-tickets.streamlit.app/)
+
+[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://clasificador-tickets.streamlit.app/)
+
 Es ligero: entrena en segundos, usa solo CPU y no necesita internet ni GPU.
 
 > **Sobre los datos:** los 974 tickets de `datos/tickets.csv` son **simulados**. Los genera
