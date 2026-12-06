@@ -6,6 +6,8 @@ Uso:
 import pandas as pd
 import streamlit as st
 
+from datetime import datetime
+
 import historial
 from clasificador import cargar_modelo, clasificar, prioridad
 
@@ -20,21 +22,26 @@ def modelos():
     return cargar_modelo()
 
 
+if "mis_tickets" not in st.session_state:
+    st.session_state["mis_tickets"] = []  # historial solo de esta visita (cada visitante ve los suyos)
+
 texto = st.text_area("Describe el problema", placeholder="Ej: No puedo imprimir desde mi laptop")
 if st.button("Clasificar") and texto.strip():
     categoria, confianza = clasificar(modelos(), texto)
     nivel, _ = prioridad(modelos(), texto)
     historial.guardar(texto, categoria, confianza, nivel)
+    st.session_state["mis_tickets"].insert(0, (datetime.now().strftime("%H:%M:%S"), texto, categoria, nivel, confianza))
     st.success(f"Categoría: {categoria}")
     st.info(f"Prioridad sugerida: {nivel}")
     st.progress(confianza, text=f"Confianza en la categoría: {confianza:.0%}")
     if confianza < 0.5:
         st.warning("Confianza baja: conviene que una persona revise este ticket.")
 
-st.subheader("Últimos tickets clasificados")
-filas = historial.listar()
+st.subheader("Tickets clasificados en esta sesión")
+filas = st.session_state["mis_tickets"]
 if filas:
-    st.dataframe(pd.DataFrame(filas, columns=["Fecha", "Ticket", "Categoría", "Prioridad", "Confianza"]),
+    st.dataframe(pd.DataFrame(filas, columns=["Hora", "Ticket", "Categoría", "Prioridad", "Confianza"]),
                  hide_index=True, width="stretch")
 else:
-    st.caption("Todavía no hay tickets en el historial.")
+    st.caption("Todavía no clasificaste ningún ticket en esta sesión.")
+st.caption("Cada clasificación también se guarda en historial.db en el servidor; esta tabla muestra solo la tuya.")
