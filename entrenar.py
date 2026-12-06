@@ -1,41 +1,38 @@
-"""Entrena el clasificador de tickets de soporte.
+"""Entrena y evalúa el clasificador de tickets.
 
-Idea: convertimos cada texto en números (TF-IDF) y un modelo simple
-(regresión logística) aprende qué palabras suelen aparecer en cada categoría.
-Corre en segundos y solo usa CPU.
+Evaluación honesta: usamos validación cruzada AGRUPADA. Todas las variaciones de
+una misma frase base van juntas al mismo lado (entrenamiento o prueba). Así el
+modelo se prueba con frases que NUNCA vio, no con copias casi iguales de las
+que ya aprendió (a eso se le llama "fuga de datos" y infla el resultado).
 """
+import json
+
 import joblib
-import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+import numpy as np
 from sklearn.metrics import accuracy_score, classification_report
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import GroupKFold, cross_val_predict
 
-RUTA_DATOS = "datos/tickets.csv"
-RUTA_MODELO = "modelo.joblib"
+from comun import RUTA_METRICAS, RUTA_MODELO, cargar_datos, crear_modelo
 
-# 1. Leer los tickets de ejemplo (texto + categoría)
-datos = pd.read_csv(RUTA_DATOS)
+datos = cargar_datos()
+X, y, grupos = datos["texto"], datos["categoria"], datos["grupo"]
 
-# 2. Separar: 80% para aprender y 20% para comprobar si aprendió bien
-textos_train, textos_test, cat_train, cat_test = train_test_split(
-    datos["texto"], datos["categoria"],
-    test_size=0.2, random_state=42, stratify=datos["categoria"],
-)
+# 1. Evaluar: 5 pruebas, cada una con frases base que el modelo no vio
+validacion = GroupKFold(n_splits=5)
+prediccion = cross_val_predict(crear_modelo(), X, y, groups=grupos, cv=validacion)
+precision = accuracy_score(y, prediccion)
+print(f"Precisión (validación cruzada agrupada): {precision:.1%}\n")
+print(classification_report(y, prediccion, zero_division=0))
 
-# 3. Armar el modelo: texto -> números -> categoría
-modelo = make_pipeline(
-    TfidfVectorizer(lowercase=True, ngram_range=(1, 2)),
-    LogisticRegression(max_iter=1000),
-)
-modelo.fit(textos_train, cat_train)
-
-# 4. Medir qué tan bien lo hace con tickets que nunca vio
-prediccion = modelo.predict(textos_test)
-print(f"Precisión: {accuracy_score(cat_test, prediccion):.0%}\n")
-print(classification_report(cat_test, prediccion, zero_division=0))
-
-# 5. Guardar el modelo para usarlo después sin volver a entrenar
+# 2. Entrenar el modelo final con todos los datos y guardarlo
+modelo = crear_modelo().fit(X, y)
 joblib.dump(modelo, RUTA_MODELO)
 print(f"Modelo guardado en {RUTA_MODELO}")
+
+# 3. Guardar las métricas para el README y las pruebas
+reporte = classification_report(y, prediccion, zero_division=0, output_dict=True)
+with open(RUTA_METRICAS, "w", encoding="utf-8") as f:
+    json.dump({"precision": round(float(precision), 4), "n_tickets": int(len(datos)),
+               "n_frases_base": int(grupos.nunique()),
+               "por_categoria": {k: round(v["f1-score"], 3) for k, v in reporte.items()
+                                 if k in set(y)}}, f, ensure_ascii=False, indent=2)

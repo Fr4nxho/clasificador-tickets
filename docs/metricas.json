@@ -1,0 +1,12 @@
+{
+  "precision": 0.7772,
+  "n_tickets": 974,
+  "n_frases_base": 140,
+  "por_categoria": {
+    "Acceso / Contraseña": 0.789,
+    "Hardware": 0.806,
+    "Impresora": 0.77,
+    "Red / Internet": 0.723,
+    "Software": 0.795
+  }
+}
