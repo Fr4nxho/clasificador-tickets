@@ -2,14 +2,16 @@
 
 Proyecto de Machine Learning que lee el texto de un ticket de soporte técnico y lo
 clasifica en una categoría: **Red / Internet, Impresora, Acceso / Contraseña, Software
-o Hardware**. Incluye evaluación honesta, comparación de modelos, historial en base de
-datos (SQLite), una web con Streamlit y pruebas automáticas.
+o Hardware**, y sugiere una **prioridad** (alta, media o baja). Incluye evaluación honesta,
+comparación de modelos, historial en base de datos (SQLite), una web con Streamlit y pruebas
+automáticas.
 
 Es ligero: entrena en segundos, usa solo CPU y no necesita internet ni GPU.
 
 > **Sobre los datos:** los 974 tickets de `datos/tickets.csv` son **simulados**. Los genera
 > `generar_datos.py` a partir de 140 frases base escritas a mano, con ruido realista (sin
 > tildes, errores de tipeo, frases cortas, códigos de error). No provienen de ninguna empresa.
+> La prioridad también es simulada: sale de reglas por palabras clave más un 12% de ruido.
 
 ## Capturas
 
@@ -40,12 +42,15 @@ logística porque entrega **probabilidades**, que se muestran como "confianza" e
 La categoría **Red / Internet** es la que más se confunde con **Acceso / Contraseña**
 (frases como "no puedo entrar a la intranet" caen entre las dos).
 
+**Prioridad:** 82.8% con la misma validación. Como las etiquetas simuladas salen de reglas con
+ruido, esta cifra solo demuestra que el proceso funciona; con prioridades reales sería distinta.
+
 ## Instalación (Windows, PowerShell)
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install --no-cache-dir -r requirements.txt
+pip install --no-cache-dir -r requirements-dev.txt
 ```
 
 Si PowerShell bloquea la activación, ejecuta antes:
@@ -55,7 +60,7 @@ Si PowerShell bloquea la activación, ejecuta antes:
 
 ```powershell
 python generar_datos.py        # (opcional) regenera el dataset simulado
-python entrenar.py             # evalúa y guarda el modelo
+python entrenar.py             # evalúa y guarda los modelos (categoría y prioridad)
 python comparar_modelos.py     # compara 3 modelos
 python matriz_confusion.py     # genera docs/matriz_confusion.png
 python clasificar.py "La impresora de recepción no imprime"
@@ -69,15 +74,16 @@ python -m pytest               # pruebas
 |---|---|
 | `datos/tickets.csv` | Tickets simulados (id, fecha, área, equipo, texto, categoría, prioridad) |
 | `generar_datos.py` | Genera el dataset simulado |
-| `comun.py` | Rutas, carga de datos y definición del modelo |
-| `entrenar.py` | Evalúa (validación cruzada agrupada) y guarda el modelo |
+| `comun.py` | Rutas, carga de datos y definición de los modelos |
+| `entrenar.py` | Evalúa (validación cruzada agrupada) y guarda los modelos |
 | `comparar_modelos.py` | Compara regresión logística, Naive Bayes y SVM |
 | `matriz_confusion.py` | Dibuja la matriz de confusión |
-| `clasificador.py` | Función que clasifica un texto y da la confianza |
+| `clasificador.py` | Clasifica un texto (categoría, prioridad y confianza); entrena si falta el modelo |
 | `historial.py` | Guarda cada clasificación en SQLite |
 | `clasificar.py` | Clasifica desde la terminal |
 | `app.py` | Interfaz web con Streamlit |
 | `tests/` | Pruebas automáticas con pytest |
+| `requirements.txt` / `requirements-dev.txt` | Dependencias de la app / de desarrollo (gráficos y pruebas) |
 
 Para entender cómo funciona cada parte, lee **[COMO-FUNCIONA.md](COMO-FUNCIONA.md)**.
 
@@ -89,6 +95,6 @@ Para entender cómo funciona cada parte, lee **[COMO-FUNCIONA.md](COMO-FUNCIONA.
 
 ## Ideas para seguir
 
-- Predecir la **prioridad** del ticket (ya existe la columna en los datos).
 - Probar con tickets reales y anonimizados.
-- Publicar la web en Streamlit Community Cloud.
+- Usar también el área y el equipo como datos de entrada.
+- Reentrenar el modelo desde la web con las correcciones de una persona.

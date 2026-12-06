@@ -23,7 +23,9 @@ Texto del ticket  ->  TF-IDF (texto a números)  ->  Regresión logística  ->  
    todos ("el", "no", "mi").
 2. **Regresión logística** aprende, con ejemplos, qué palabras empujan hacia cada categoría
    y calcula una probabilidad por categoría. La mayor es la respuesta.
-3. **El historial** guarda cada resultado en una base de datos SQLite (`historial.db`).
+3. **La prioridad** se predice con un segundo modelo igual al primero, entrenado con la
+   columna `prioridad`.
+4. **El historial** guarda cada resultado en una base de datos SQLite (`historial.db`).
 
 ## 3. Los datos
 
@@ -44,6 +46,13 @@ Por eso se usa **validación cruzada agrupada** (`GroupKFold`):
 - Se divide en 5 partes, pero **sin separar un mismo grupo**.
 - Se entrena con 4 partes y se prueba con la quinta, y se repite 5 veces.
 - Resultado: ~78%, una nota realista para frases que el modelo no vio.
+
+### La prioridad y sus límites
+
+En los datos simulados, la prioridad sale de reglas (palabras como "urgente" o "no enciende"
+suben a Alta; "instalar" o "tóner" bajan a Baja) más un 12% de ruido. El modelo aprende ese
+patrón (~83%). Esa cifra demuestra que el proceso funciona, pero **no** que sepa priorizar
+como una persona. Con prioridades reales dadas por un equipo de soporte, el resultado sería otro.
 
 ## 5. Glosario
 
@@ -68,7 +77,7 @@ muestra que frases como "no puedo entrar a la intranet" confunden al modelo.
 
 > "Hice un clasificador que lee un ticket de soporte y lo manda a su categoría. Usa TF-IDF y
 > regresión logística. Como los datos son simulados, lo evalué con validación cruzada
-> agrupada para no inflar la nota y obtuve cerca de 78%. Comparé tres modelos y quedaron
+> agrupada para no inflar la nota y obtuve cerca de 78% en categoría. Comparé tres modelos y quedaron
 > parecidos. Guardo cada resultado en SQLite, hay una web en Streamlit y pruebas con pytest.
 > Lo siguiente sería probarlo con tickets reales."
 
@@ -78,4 +87,5 @@ muestra que frases como "no puedo entrar a la intranet" confunden al modelo.
 - **¿Por qué regresión logística y no una red neuronal?** Con pocos datos de texto corto, los
   modelos simples funcionan bien, entrenan en segundos y son fáciles de explicar.
 - **¿Son datos reales?** No, son simulados, y está indicado en el README.
-- **¿Cómo lo mejorarías?** Más datos reales, usar también el área y el equipo, y predecir la prioridad.
+- **¿Cómo lo mejorarías?** Más datos reales, usar también el área y el equipo, y corregir el modelo con la revisión de una persona.
+- **¿Por qué la web entrena el modelo si falta?** `modelo.joblib` no se sube a GitHub (se regenera), y así la web funciona en un servidor nuevo.
