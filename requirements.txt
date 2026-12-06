@@ -2,5 +2,3 @@ pandas
 scikit-learn
 joblib
 streamlit
-matplotlib
-pytest
