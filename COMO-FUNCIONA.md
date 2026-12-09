@@ -74,7 +74,33 @@ cambiar o agregar fachadas (una web, una app móvil, Streamlit) sin tocarlo.
 código HTML no se ejecuta), la API limita el tamaño del texto y solo acepta consultas desde
 sitios autorizados.
 
-## 6. Glosario
+## 6. Explicar y corregir
+
+**Explicar una respuesta.** El modelo no es una caja negra: con TF-IDF + regresión logística
+se puede ver qué palabras empujaron la decisión. Para cada palabra del ticket se multiplica
+su valor TF-IDF (qué tan distintiva es) por el peso que el modelo le dio a la categoría
+elegida. Las que suman a favor se muestran como barras en la web ("¿Por qué esta respuesta?").
+Sirve para confiar en el modelo y para detectar errores (por ejemplo, si decide por una palabra
+sin sentido).
+
+**Corregir y reentrenar.** Cuando una persona detecta un error, envía la categoría y prioridad
+correctas (`POST /correcciones`). Esas correcciones **no entran solas** al modelo:
+1. Se guardan en SQLite (`correcciones.db`).
+2. Alguien las revisa y corre `reentrenar.py` para agregarlas a `datos/tickets.csv`.
+3. Se vuelve a entrenar con `entrenar.py`.
+
+Se hace así porque, si el modelo aprendiera de cualquier cosa que le envíen, alguien podría
+mandar datos falsos para dañarlo (**envenenamiento de datos**). Poner a una persona en medio
+se llama *human-in-the-loop*.
+
+La ruta para **leer** las correcciones pide un token secreto (`X-Token`, guardado como
+variable de entorno `ADMIN_TOKEN`). Los secretos nunca van en el código ni en git.
+
+**Límite del plan gratuito:** la API en Render tiene disco temporal, así que las correcciones
+se borran si el servicio se reinicia. Además, si nadie la usa, se duerme y la primera consulta
+tarda cerca de un minuto. Para uso real se necesitaría una base de datos externa.
+
+## 7. Glosario
 
 | Término | Significado |
 |---|---|
@@ -88,22 +114,25 @@ sitios autorizados.
 | **JSON** | Formato de texto para intercambiar datos entre programas |
 | **Matriz de confusión** | Tabla de aciertos y errores: filas = real, columnas = predicho |
 | **Confianza** | Probabilidad que el modelo asigna a su respuesta |
+| **Explicabilidad** | Mostrar qué partes de la entrada influyeron en la respuesta |
+| **Human-in-the-loop** | Una persona revisa antes de que el modelo aprenda algo nuevo |
+| **Envenenamiento de datos** | Meter datos falsos a propósito para dañar un modelo |
 
-## 7. Cómo leer la matriz de confusión
+## 8. Cómo leer la matriz de confusión
 
 La diagonal (arriba-izquierda a abajo-derecha) son los aciertos. Fuera de la diagonal están
 los errores. Por ejemplo, el cruce **Red / Internet (real) → Acceso / Contraseña (predicho)**
 muestra que frases como "no puedo entrar a la intranet" confunden al modelo.
 
-## 8. Qué dirías al exponerlo (resumen de 1 minuto)
+## 9. Qué dirías al exponerlo (resumen de 1 minuto)
 
 > "Hice un clasificador que lee un ticket de soporte y lo manda a su categoría. Usa TF-IDF y
 > regresión logística. Como los datos son simulados, lo evalué con validación cruzada
 > agrupada para no inflar la nota y obtuve cerca de 78% en categoría. Comparé tres modelos y quedaron
-> parecidos. Lo expuse con una API en FastAPI, hice un frontend en JavaScript y las pruebas corren solas con GitHub Actions. Guardo cada resultado en SQLite y también hay una versión en Streamlit.
+> parecidos. Lo expuse con una API en FastAPI, hice un frontend en JavaScript y las pruebas corren solas con GitHub Actions. Guardo cada resultado en SQLite y también hay una versión en Streamlit. La web muestra qué palabras pesaron en cada respuesta y deja corregirla; esas correcciones se revisan antes de reentrenar.
 > Lo siguiente sería probarlo con tickets reales."
 
-## 9. Preguntas que te pueden hacer
+## 10. Preguntas que te pueden hacer
 
 - **¿Por qué no 100%?** Porque evalúo con frases que el modelo no vio y hay categorías cercanas.
 - **¿Por qué regresión logística y no una red neuronal?** Con pocos datos de texto corto, los
@@ -111,5 +140,7 @@ muestra que frases como "no puedo entrar a la intranet" confunden al modelo.
 - **¿Por qué una API aparte y no todo en Streamlit?** Para separar el modelo de la interfaz: la misma API sirve a varias fachadas y se puede escalar o cambiar por separado.
 - **¿Qué es CI?** Integración continua: un servidor corre las pruebas en cada cambio, así un error se detecta antes de publicar.
 - **¿Son datos reales?** No, son simulados, y está indicado en el README.
-- **¿Cómo lo mejorarías?** Más datos reales, usar también el área y el equipo, y corregir el modelo con la revisión de una persona.
+- **¿Cómo lo mejorarías?** Más datos reales, usar también el área y el equipo, y guardar las correcciones en una base de datos externa para que no se pierdan.
+- **¿Cómo sabes por qué decidió eso el modelo?** Multiplico el valor TF-IDF de cada palabra por el peso que el modelo le dio a la clase elegida, y muestro las que más suman.
+- **¿Por qué las correcciones no reentrenan el modelo solas?** Para evitar que alguien lo dañe con datos falsos: una persona las revisa antes.
 - **¿Por qué la web entrena el modelo si falta?** `modelo.joblib` no se sube a GitHub (se regenera), y así la web funciona en un servidor nuevo.
