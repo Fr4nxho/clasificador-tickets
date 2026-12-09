@@ -4,7 +4,8 @@ services:
     name: clasificador-tickets-api
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements-api.txt
+    # El modelo se entrena durante el build (no al arrancar): el plan gratis tiene poca CPU.
+    buildCommand: pip install -r requirements-api.txt && python -c "from clasificador import cargar_modelo; cargar_modelo()"
     startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /salud
     envVars:

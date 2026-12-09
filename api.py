@@ -8,6 +8,7 @@ Uso local:
 Documentación automática (la genera FastAPI):
     http://localhost:8000/docs
 """
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
 from fastapi import FastAPI
@@ -19,7 +20,15 @@ from comun import CATEGORIAS, PRIORIDADES
 
 UMBRAL_REVISION = 0.5  # por debajo de esta confianza, se sugiere que una persona revise
 
+@asynccontextmanager
+async def vida(_app):
+    """Al arrancar, deja el modelo listo: así el primer chequeo de salud responde al instante."""
+    obtener_modelos()
+    yield
+
+
 app = FastAPI(
+    lifespan=vida,
     title="API del clasificador de tickets",
     version="1.0.0",
     description="Clasifica tickets de soporte técnico y sugiere su prioridad. "
