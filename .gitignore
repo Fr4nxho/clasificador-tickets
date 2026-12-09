@@ -5,3 +5,4 @@ modelo.joblib
 historial.db
 .pytest_cache/
 .streamlit/
+correcciones.db

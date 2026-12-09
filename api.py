@@ -8,17 +8,21 @@ Uso local:
 Documentación automática (la genera FastAPI):
     http://localhost:8000/docs
 """
+import os
+import secrets
 from contextlib import asynccontextmanager
 from functools import lru_cache
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
-from clasificador import cargar_modelo, clasificar, prioridad
+import correcciones
+from clasificador import cargar_modelo, clasificar, explicar, prioridad
 from comun import CATEGORIAS, PRIORIDADES
 
 UMBRAL_REVISION = 0.5  # por debajo de esta confianza, se sugiere que una persona revise
+
 
 @asynccontextmanager
 async def vida(_app):
@@ -64,6 +68,39 @@ class Ticket(BaseModel):
         return valor
 
 
+class PalabraClave(BaseModel):
+    palabra: str
+    peso: float = Field(..., ge=0, le=1, description="Parte de la decisión que explica esta palabra (0 a 1)")
+
+
+class Correccion(BaseModel):
+    texto: str = Field(..., max_length=1000, description="El ticket que el modelo clasificó mal")
+    categoria: str = Field(..., description="La categoría correcta")
+    prioridad: str = Field(..., description="La prioridad correcta")
+
+    @field_validator("texto")
+    @classmethod
+    def texto_valido(cls, valor: str) -> str:
+        valor = valor.strip()
+        if len(valor) < 3:
+            raise ValueError("El texto debe tener al menos 3 caracteres")
+        return valor
+
+    @field_validator("categoria")
+    @classmethod
+    def categoria_valida(cls, valor: str) -> str:
+        if valor not in CATEGORIAS:
+            raise ValueError("Categoría desconocida")
+        return valor
+
+    @field_validator("prioridad")
+    @classmethod
+    def prioridad_valida(cls, valor: str) -> str:
+        if valor not in PRIORIDADES:
+            raise ValueError("Prioridad desconocida")
+        return valor
+
+
 class Resultado(BaseModel):
     texto: str
     categoria: str
@@ -71,6 +108,8 @@ class Resultado(BaseModel):
     prioridad: str
     confianza_prioridad: float = Field(..., ge=0, le=1)
     revisar: bool = Field(..., description="True si la confianza es baja y conviene revisión humana")
+    explicacion: list[PalabraClave] = Field(default_factory=list, description="Palabras que más pesaron en la categoría")
+    explicacion_prioridad: list[PalabraClave] = Field(default_factory=list, description="Palabras que más pesaron en la prioridad")
 
 
 @app.get("/salud", tags=["Estado"])
@@ -94,4 +133,40 @@ def clasificar_ticket(ticket: Ticket):
     nivel, confianza_nivel = prioridad(modelos, ticket.texto)
     return Resultado(texto=ticket.texto, categoria=categoria, confianza=round(confianza, 4),
                      prioridad=nivel, confianza_prioridad=round(confianza_nivel, 4),
-                     revisar=confianza < UMBRAL_REVISION)
+                     revisar=confianza < UMBRAL_REVISION,
+                     explicacion=_palabras(modelos, ticket.texto, "categoria"),
+                     explicacion_prioridad=_palabras(modelos, ticket.texto, "prioridad"))
+
+
+def _palabras(modelos, texto, objetivo):
+    return [PalabraClave(palabra=p, peso=w) for p, w in explicar(modelos, texto, objetivo)]
+
+
+@app.post("/correcciones", status_code=201, tags=["Correcciones"])
+def enviar_correccion(correccion: Correccion):
+    """Guarda la corrección de una persona cuando el modelo se equivocó.
+
+    No reentrena nada: el dueño del proyecto las revisa antes de usarlas (ver reentrenar.py).
+    """
+    try:
+        nueva = correcciones.guardar(correccion.texto, correccion.categoria, correccion.prioridad)
+    except ValueError as error:
+        raise HTTPException(status_code=429, detail=str(error))
+    return {"guardada": nueva, "total": correcciones.contar()}
+
+
+@app.get("/correcciones/resumen", tags=["Correcciones"])
+def resumen_correcciones():
+    """Cuántas correcciones hay guardadas (dato público, sin el contenido)."""
+    return {"total": correcciones.contar()}
+
+
+@app.get("/correcciones", tags=["Correcciones"])
+def listar_correcciones(x_token: str | None = Header(default=None)):
+    """Lista completa de correcciones. Solo para el dueño: exige el encabezado X-Token."""
+    esperado = os.environ.get("ADMIN_TOKEN")
+    if not esperado:
+        raise HTTPException(status_code=503, detail="Consulta desactivada: el servidor no tiene ADMIN_TOKEN")
+    if not x_token or not secrets.compare_digest(x_token, esperado):
+        raise HTTPException(status_code=401, detail="Token inválido")
+    return {"correcciones": correcciones.listar()}

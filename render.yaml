@@ -11,3 +11,7 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
+      # Contraseña del dueño para leer las correcciones (GET /correcciones). Render la genera;
+      # la ves en el panel: servicio → Environment. No se escribe en el repositorio.
+      - key: ADMIN_TOKEN
+        generateValue: true
