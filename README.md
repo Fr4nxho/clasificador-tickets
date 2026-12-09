@@ -6,9 +6,16 @@ o Hardware**, y sugiere una **prioridad** (alta, media o baja). Incluye evaluaci
 comparación de modelos, historial en base de datos (SQLite), una web con Streamlit y pruebas
 automáticas.
 
-**Demo en vivo:** [clasificador-tickets.streamlit.app](https://clasificador-tickets.streamlit.app/)
-
+[![Pruebas](https://github.com/Fr4nxho/clasificador-tickets/actions/workflows/tests.yml/badge.svg)](https://github.com/Fr4nxho/clasificador-tickets/actions/workflows/tests.yml)
 [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://clasificador-tickets.streamlit.app/)
+
+**Demos en vivo**
+- Web en JavaScript: [fr4nxho.github.io/clasificador-tickets](https://fr4nxho.github.io/clasificador-tickets/)
+- Web en Streamlit: [clasificador-tickets.streamlit.app](https://clasificador-tickets.streamlit.app/)
+- API (documentación interactiva): [clasificador-tickets-api.onrender.com/docs](https://clasificador-tickets-api.onrender.com/docs)
+
+> La API corre en el plan gratuito de Render: si nadie la usa, se duerme y la primera
+> consulta puede tardar cerca de un minuto en despertarla.
 
 Es ligero: entrena en segundos, usa solo CPU y no necesita internet ni GPU.
 
@@ -26,6 +33,34 @@ Es ligero: entrena en segundos, usa solo CPU y no necesita internet ni GPU.
 **En la web (Streamlit)**
 
 ![Interfaz web con Streamlit](docs/web.png)
+
+## Arquitectura
+
+```
+Navegador (web/ en JavaScript) --HTTP/JSON--> API (api.py, FastAPI) --> Modelos (scikit-learn)
+                                                                          ^
+Streamlit (app.py) -------------------------------------------------------+
+```
+
+El modelo vive detrás de una API. Así, cualquier cliente (la web en JavaScript, Streamlit u
+otro sistema) lo usa de la misma forma.
+
+**Ejemplo de uso de la API**
+
+```
+POST /clasificar
+{"texto": "La impresora de recepción no imprime"}
+
+200 OK
+{"texto": "La impresora de recepción no imprime", "categoria": "Impresora", "confianza": 0.91,
+ "prioridad": "Media", "confianza_prioridad": 0.62, "revisar": false}
+```
+
+| Método | Ruta | Para qué sirve |
+|---|---|---|
+| `GET` | `/salud` | Comprueba que la API y el modelo están listos |
+| `GET` | `/categorias` | Lista categorías y prioridades |
+| `POST` | `/clasificar` | Clasifica un ticket (3 a 1000 caracteres) |
 
 ## Resultados
 
@@ -68,8 +103,16 @@ python entrenar.py             # evalúa y guarda los modelos (categoría y prio
 python comparar_modelos.py     # compara 3 modelos
 python matriz_confusion.py     # genera docs/matriz_confusion.png
 python clasificar.py "La impresora de recepción no imprime"
-python -m streamlit run app.py # versión web
-python -m pytest               # pruebas
+python -m streamlit run app.py # versión web en Streamlit
+uvicorn api:app --reload       # API en http://localhost:8000 (documentación en /docs)
+python -m pytest               # pruebas (incluye las de la API)
+```
+
+**Web en JavaScript en local:** con la API encendida, en otra terminal:
+
+```powershell
+cd web
+python -m http.server 5500     # abre http://localhost:5500
 ```
 
 ## Estructura
@@ -86,8 +129,12 @@ python -m pytest               # pruebas
 | `historial.py` | Guarda cada clasificación en SQLite |
 | `clasificar.py` | Clasifica desde la terminal |
 | `app.py` | Interfaz web con Streamlit |
+| `api.py` | API REST con FastAPI (validación, CORS, documentación automática) |
+| `web/` | Frontend en HTML, CSS y JavaScript sin librerías |
 | `tests/` | Pruebas automáticas con pytest |
-| `requirements.txt` / `requirements-dev.txt` | Dependencias de la app / de desarrollo (gráficos y pruebas) |
+| `.github/workflows/` | Pruebas automáticas (CI) y publicación de la web (GitHub Pages) |
+| `render.yaml` | Configuración para publicar la API en Render |
+| `requirements*.txt` | Dependencias: Streamlit, API y desarrollo (gráficos y pruebas) |
 
 Para entender cómo funciona cada parte, lee **[COMO-FUNCIONA.md](COMO-FUNCIONA.md)**.
 
