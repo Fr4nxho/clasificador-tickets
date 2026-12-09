@@ -3,69 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clasificador de tickets</title>
+  <title>Desk · Clasificador de tickets</title>
   <meta name="description" content="Clasifica tickets de soporte técnico por categoría y prioridad con Machine Learning.">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header class="cabecera">
-    <div class="contenedor">
-      <p class="etiqueta">Proyecto de Machine Learning</p>
-      <h1>Clasificador de tickets de soporte</h1>
-      <p class="intro">Escribe el problema como lo diría un usuario. El modelo propone la
-        <strong>categoría</strong> y la <strong>prioridad</strong>.</p>
-      <p id="estado" class="estado" role="status" aria-live="polite"><span class="punto"></span><span id="estado-texto">Conectando con la API…</span></p>
+  <div class="app">
+    <nav class="riel" aria-label="Secciones">
+      <div class="riel-grupo">
+        <a href="#clasificar" data-vista="clasificar" title="Clasificar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span class="riel-texto">Clasificar</span>
+        </a>
+        <a href="#bandeja" data-vista="bandeja" title="Bandeja">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span class="riel-texto">Bandeja</span>
+        </a>
+        <a href="#metricas" data-vista="metricas" title="Métricas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="riel-texto">Métricas</span>
+        </a>
+        <a href="#acerca" data-vista="acerca" title="Acerca del proyecto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="riel-texto">Acerca</span>
+        </a>
+      </div>
+      <a class="riel-logo" href="https://github.com/Fr4nxho/clasificador-tickets" target="_blank" rel="noopener" title="Código en GitHub">FS</a>
+    </nav>
+
+    <div class="columna">
+      <header class="barra-sup">
+        <span id="titulo-vista" class="titulo-vista">Clasificar</span>
+        <p id="estado" class="estado" role="status" aria-live="polite"><span class="punto"></span><span id="estado-texto">Conectando con la API…</span></p>
+        <div class="barra-der">
+          <a class="boton-nuevo" href="#clasificar">+ Nuevo ticket</a>
+          <a class="chip-total" href="#bandeja" title="Tickets en tu bandeja"><span id="total-chip">0</span></a>
+        </div>
+      </header>
+
+      <main>
+        <!-- ============ CLASIFICAR ============ -->
+        <section id="vista-clasificar" class="vista">
+          <div class="rejilla-2">
+            <div class="panel">
+              <h1>Nuevo ticket</h1>
+              <p class="suave">Escribe el problema como lo diría un usuario. El modelo propone la <strong>categoría</strong> y la <strong>prioridad</strong>.</p>
+              <form id="formulario" novalidate>
+                <label for="texto">Describe el problema</label>
+                <textarea id="texto" rows="5" maxlength="1000" placeholder="Ej: No puedo imprimir desde mi laptop"></textarea>
+                <div class="fila-form">
+                  <span id="contador" class="suave pequeno">0 / 1000 · Ctrl + Enter para enviar</span>
+                  <button id="boton" type="submit" class="boton">Clasificar</button>
+                </div>
+              </form>
+              <div class="ejemplos">
+                <span class="suave pequeno">Prueba con un ejemplo:</span>
+                <div id="ejemplos" class="chips"></div>
+              </div>
+            </div>
+
+            <div class="columna-der">
+              <section id="resultado" class="panel" aria-live="polite" hidden>
+                <h2>Resultado</h2>
+                <div class="resultado-grid">
+                  <div>
+                    <p class="rotulo">Categoría</p>
+                    <p id="r-categoria" class="valor-grande"></p>
+                  </div>
+                  <div>
+                    <p class="rotulo">Prioridad sugerida</p>
+                    <p><span id="r-prioridad" class="pildora"></span></p>
+                  </div>
+                </div>
+                <p class="rotulo">Confianza en la categoría: <strong id="r-conf-cat"></strong></p>
+                <div class="barra"><div id="r-barra-cat"></div></div>
+                <p class="rotulo espacio">Confianza en la prioridad: <strong id="r-conf-pri"></strong></p>
+                <div class="barra"><div id="r-barra-pri"></div></div>
+                <p id="r-aviso" class="aviso" hidden>Confianza baja: conviene que una persona revise este ticket.</p>
+                <p class="espacio"><a href="#bandeja">Ver en la bandeja →</a></p>
+              </section>
+
+              <section id="error" class="panel error" role="alert" hidden></section>
+
+              <section class="panel">
+                <h2>Recientes</h2>
+                <ul id="recientes" class="lista-simple"></ul>
+                <p id="recientes-vacio" class="suave pequeno">Todavía no clasificaste ningún ticket.</p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BANDEJA ============ -->
+        <section id="vista-bandeja" class="vista" hidden>
+          <div class="panel sin-relleno">
+            <div class="fichas" role="group" aria-label="Filtrar por prioridad">
+              <button type="button" class="ficha" data-filtro="Alta"><span class="numero n-alta" id="n-Alta">0</span><span class="ficha-texto">Alta</span></button>
+              <button type="button" class="ficha" data-filtro="Media"><span class="numero n-media" id="n-Media">0</span><span class="ficha-texto">Media</span></button>
+              <button type="button" class="ficha" data-filtro="Baja"><span class="numero n-baja" id="n-Baja">0</span><span class="ficha-texto">Baja</span></button>
+              <button type="button" class="ficha" data-filtro="Revisar"><span class="numero n-revisar" id="n-Revisar">0</span><span class="ficha-texto">Por revisar</span></button>
+              <button type="button" class="ficha activa" data-filtro="Todos"><span class="numero n-todos" id="n-Todos">0</span><span class="ficha-texto">Todos</span></button>
+            </div>
+            <div class="herramientas">
+              <input id="busqueda" type="search" placeholder="Buscar en tus tickets…" aria-label="Buscar en tus tickets">
+              <select id="orden" aria-label="Ordenar">
+                <option value="recientes">Más recientes</option>
+                <option value="prioridad">Por prioridad</option>
+              </select>
+              <button id="vaciar" type="button" class="boton-sec">Vaciar bandeja</button>
+            </div>
+            <div id="tarjetas" class="tarjetas"></div>
+            <p id="bandeja-vacia" class="vacio-grande" hidden></p>
+          </div>
+          <p class="suave pequeno nota">Tu bandeja se guarda solo en este navegador. Nadie más la ve.</p>
+        </section>
+
+        <!-- ============ MÉTRICAS ============ -->
+        <section id="vista-metricas" class="vista" hidden>
+          <div id="kpis" class="kpis"></div>
+          <div class="rejilla-2">
+            <div class="panel">
+              <h2>Calidad del modelo por categoría</h2>
+              <p class="suave pequeno">F1 por clase, con validación cruzada agrupada (sin datos repetidos entre entrenamiento y prueba).</p>
+              <div id="f1-categoria" class="barras"></div>
+            </div>
+            <div class="panel">
+              <h2>Calidad del modelo por prioridad</h2>
+              <p class="suave pequeno">«Baja» es la clase con menos ejemplos y la que más cuesta acertar.</p>
+              <div id="f1-prioridad" class="barras"></div>
+            </div>
+          </div>
+          <div class="rejilla-2">
+            <div class="panel">
+              <h2>Tus tickets por categoría</h2>
+              <div id="mis-categorias" class="barras"></div>
+            </div>
+            <div class="panel">
+              <h2>Tus tickets por prioridad</h2>
+              <div id="mis-prioridades" class="barras"></div>
+              <p id="mis-confianza" class="suave pequeno espacio"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ACERCA ============ -->
+        <section id="vista-acerca" class="vista" hidden>
+          <div class="rejilla-2">
+            <div class="panel">
+              <h2>¿Qué es esto?</h2>
+              <p>Una recepcionista digital para una mesa de ayuda: lee el problema que escribe un usuario y decide a qué área va y qué tan urgente es.</p>
+              <ol class="pasos">
+                <li>Estudió 974 tickets <strong>simulados</strong> (140 frases base).</li>
+                <li>Aprendió qué palabras indican cada categoría (TF-IDF + regresión logística).</li>
+                <li>Se probó con frases que nunca vio: por eso acierta ~78 %, no 100 %.</li>
+                <li>Esta web envía tu texto a la API y muestra la respuesta con su confianza.</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <h2>Piezas</h2>
+              <ul class="lista-simple">
+                <li><span>Modelo</span><span class="suave">scikit-learn</span></li>
+                <li><span>API</span><span class="suave">FastAPI</span></li>
+                <li><span>Esta web</span><span class="suave">HTML, CSS y JavaScript</span></li>
+                <li><span>Segunda demo</span><span class="suave">Streamlit</span></li>
+                <li><span>Pruebas</span><span class="suave">pytest + GitHub Actions</span></li>
+              </ul>
+              <p class="espacio">
+                <a href="https://github.com/Fr4nxho/clasificador-tickets" target="_blank" rel="noopener">Código en GitHub</a> ·
+                <a id="enlace-docs" href="#" target="_blank" rel="noopener">Documentación de la API</a> ·
+                <a href="https://clasificador-tickets.streamlit.app/" target="_blank" rel="noopener">Demo en Streamlit</a>
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-  </header>
-
-  <main class="contenedor">
-    <section class="tarjeta" aria-labelledby="titulo-form">
-      <h2 id="titulo-form">Nuevo ticket</h2>
-      <form id="formulario" novalidate>
-        <label for="texto">Describe el problema</label>
-        <textarea id="texto" rows="4" maxlength="1000" placeholder="Ej: No puedo imprimir desde mi laptop"></textarea>
-        <div class="fila-form">
-          <span id="contador" class="contador">0 / 1000</span>
-          <button id="boton" type="submit" class="boton">Clasificar</button>
-        </div>
-      </form>
-      <div class="ejemplos">
-        <span>Prueba con un ejemplo:</span>
-        <div id="ejemplos" class="chips"></div>
-      </div>
-    </section>
-
-    <section id="resultado" class="tarjeta resultado" aria-live="polite" hidden>
-      <h2>Resultado</h2>
-      <div class="resultado-grid">
-        <div>
-          <p class="rotulo">Categoría</p>
-          <p id="r-categoria" class="valor-grande"></p>
-        </div>
-        <div>
-          <p class="rotulo">Prioridad sugerida</p>
-          <p><span id="r-prioridad" class="pildora"></span></p>
-        </div>
-      </div>
-      <p class="rotulo">Confianza en la categoría: <strong id="r-confianza"></strong></p>
-      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="r-barra"><div id="r-relleno"></div></div>
-      <p id="r-aviso" class="aviso" hidden>Confianza baja: conviene que una persona revise este ticket.</p>
-    </section>
-
-    <section id="error" class="tarjeta error" role="alert" hidden></section>
-
-    <section class="tarjeta" aria-labelledby="titulo-hist">
-      <h2 id="titulo-hist">Tus últimos tickets</h2>
-      <ul id="historial" class="historial"></ul>
-      <p id="historial-vacio" class="vacio">Todavía no clasificaste ningún ticket.</p>
-    </section>
-  </main>
-
-  <footer class="contenedor pie">
-    <p>Modelo entrenado con <strong>tickets simulados</strong>. Frontend en JavaScript, API en FastAPI, modelo en scikit-learn.</p>
-    <p><a href="https://github.com/Fr4nxho/clasificador-tickets">Código en GitHub</a> ·
-       <a id="enlace-docs" href="#" target="_blank" rel="noopener">Documentación de la API</a></p>
-  </footer>
+  </div>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
