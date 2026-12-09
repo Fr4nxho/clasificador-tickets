@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Desk · Clasificador de tickets</title>
   <meta name="description" content="Clasifica tickets de soporte técnico por categoría y prioridad con Machine Learning.">
+  <script>
+    // Aplica el color y el modo guardados antes de dibujar, para evitar un parpadeo.
+    (function () {
+      var tema = "turquesa", modo = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+      try { tema = localStorage.getItem("clasificador-tema") || tema; modo = localStorage.getItem("clasificador-modo") || modo; } catch (e) {}
+      document.documentElement.dataset.tema = tema;
+      document.documentElement.dataset.modo = modo;
+    })();
+  </script>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -36,6 +45,17 @@
         <span id="titulo-vista" class="titulo-vista">Clasificar</span>
         <p id="estado" class="estado" role="status" aria-live="polite"><span class="punto"></span><span id="estado-texto">Conectando con la API…</span></p>
         <div class="barra-der">
+          <div class="apariencia" role="group" aria-label="Apariencia">
+            <button type="button" class="tema" data-tema="turquesa" aria-label="Color turquesa" title="Turquesa"></button>
+            <button type="button" class="tema" data-tema="azul" aria-label="Color azul" title="Azul"></button>
+            <button type="button" class="tema" data-tema="violeta" aria-label="Color violeta" title="Violeta"></button>
+            <button type="button" class="tema" data-tema="rosa" aria-label="Color rosa" title="Rosa"></button>
+            <button type="button" class="tema" data-tema="ambar" aria-label="Color ámbar" title="Ámbar"></button>
+            <button type="button" id="modo" class="modo" aria-label="Cambiar entre modo claro y oscuro" title="Claro / oscuro">
+              <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
           <a class="boton-nuevo" href="#clasificar">+ Nuevo ticket</a>
           <a class="chip-total" href="#bandeja" title="Tickets en tu bandeja"><span id="total-chip">0</span></a>
         </div>

@@ -341,6 +341,28 @@ $("vaciar").addEventListener("click", (e) => {
   dibujarBandeja();
 });
 
+// --- Apariencia (color y modo claro/oscuro, guardados en este navegador) ---
+function marcarTema() {
+  const actual = document.documentElement.dataset.tema;
+  for (const b of document.querySelectorAll(".tema")) b.setAttribute("aria-pressed", String(b.dataset.tema === actual));
+}
+function guardarPreferencia(clave, valor) {
+  try { localStorage.setItem("clasificador-" + clave, valor); } catch { /* sin almacenamiento: no pasa nada */ }
+}
+for (const b of document.querySelectorAll(".tema")) {
+  b.addEventListener("click", () => {
+    document.documentElement.dataset.tema = b.dataset.tema;
+    guardarPreferencia("tema", b.dataset.tema);
+    marcarTema();
+  });
+}
+$("modo").addEventListener("click", () => {
+  const nuevo = document.documentElement.dataset.modo === "oscuro" ? "claro" : "oscuro";
+  document.documentElement.dataset.modo = nuevo;
+  guardarPreferencia("modo", nuevo);
+});
+marcarTema();
+
 window.addEventListener("hashchange", irA);
 $("enlace-docs").href = API + "/docs";
 actualizarTotal();

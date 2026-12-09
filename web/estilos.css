@@ -1,26 +1,38 @@
+/* Colores: el tema (acento) y el modo (claro/oscuro) los pone app.js en <html data-tema data-modo> */
 :root {
   --riel: #3e517a; --riel-activo: #2e3e61;
+  --acento: #2b9e8f; --acento-hover: #228275; --sobre-acento: #ffffff;
   --fondo: #eceff5; --superficie: #ffffff; --sutil: #f6f7fa; --borde: #e2e6ee;
   --texto: #1f2937; --suave: #64748b;
-  --turquesa: #2b9e8f; --turquesa-hover: #228275; --sobre-turquesa: #ffffff;
+  --turquesa: #2b9e8f; --sobre-turquesa: #ffffff;
   --coral: #c96464; --ambar: #cc7a48; --azul: #6485ba; --oliva: #b59b43; --lavanda: #c7bedb;
   --alta: #b42318; --alta-bg: #fbe3e1; --media: #8a5a00; --media-bg: #f8edc9; --baja: #137a68; --baja-bg: #d7f1ec;
-  --foco: #6485ba;
+  --foco: var(--acento);
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --riel: #232a44; --riel-activo: #151a2e;
-    --fondo: #0f1220; --superficie: #171b2e; --sutil: #1d2238; --borde: #2a3150;
-    --texto: #e8ebf5; --suave: #98a1b8;
-    --turquesa: #35b3a2; --turquesa-hover: #4cc6b6; --sobre-turquesa: #0b1f1c;
-    --coral: #e08585; --ambar: #e09a6e; --azul: #8aa6d6; --oliva: #cdb45a; --lavanda: #7e739f;
-    --alta: #fda29b; --alta-bg: #3b1a1a; --media: #fedf89; --media-bg: #3a2c0c; --baja: #75e0c4; --baja-bg: #0f2e29;
-    --foco: #8aa6d6;
-  }
+html[data-modo="oscuro"] {
+  --riel: #232a44; --riel-activo: #151a2e;
+  --acento: #35b3a2; --acento-hover: #4cc6b6; --sobre-acento: #0b1f1c;
+  --fondo: #0f1220; --superficie: #171b2e; --sutil: #1d2238; --borde: #2a3150;
+  --texto: #e8ebf5; --suave: #98a1b8;
+  --turquesa: #35b3a2; --sobre-turquesa: #0b1f1c;
+  --coral: #e08585; --ambar: #e09a6e; --azul: #8aa6d6; --oliva: #cdb45a; --lavanda: #7e739f;
+  --alta: #fda29b; --alta-bg: #3b1a1a; --media: #fedf89; --media-bg: #3a2c0c; --baja: #75e0c4; --baja-bg: #0f2e29;
+  color-scheme: dark;
 }
+/* Temas de color (modo claro) */
+html[data-tema="azul"]    { --acento: #3b6fd4; --acento-hover: #2f5bb3; --riel: #2b3f73; --riel-activo: #1f2f58; }
+html[data-tema="violeta"] { --acento: #7c5cd6; --acento-hover: #6746bd; --riel: #4a3b7c; --riel-activo: #382c61; }
+html[data-tema="rosa"]    { --acento: #d6578a; --acento-hover: #bb4574; --riel: #7a3b5a; --riel-activo: #612d47; }
+html[data-tema="ambar"]   { --acento: #c96f12; --acento-hover: #a85c0e; --riel: #7a5a2e; --riel-activo: #5f4522; }
+/* Temas de color (modo oscuro) */
+html[data-modo="oscuro"][data-tema="azul"]    { --acento: #6f9bf0; --acento-hover: #8ab0f5; --sobre-acento: #0a1226; --riel: #1b2540; --riel-activo: #111a30; }
+html[data-modo="oscuro"][data-tema="violeta"] { --acento: #a48cf0; --acento-hover: #b8a5f4; --sobre-acento: #140f2a; --riel: #2a2347; --riel-activo: #1b1632; }
+html[data-modo="oscuro"][data-tema="rosa"]    { --acento: #ee85ad; --acento-hover: #f4a0c0; --sobre-acento: #2a0f1b; --riel: #3a2030; --riel-activo: #27151f; }
+html[data-modo="oscuro"][data-tema="ambar"]   { --acento: #eca25c; --acento-hover: #f2b97e; --sobre-acento: #2a1700; --riel: #36291a; --riel-activo: #241b0f; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fondo); color: var(--texto); font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-a { color: var(--azul); }
+a { color: var(--acento-hover); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 
@@ -42,10 +54,10 @@ a { color: var(--azul); }
 .barra-sup { display: flex; align-items: center; gap: 16px; padding: 10px 20px; min-height: 56px; }
 .titulo-vista { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); white-space: nowrap; }
 .barra-der { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.boton-nuevo { display: inline-block; padding: 6px 14px; color: var(--sobre-turquesa); background: var(--turquesa); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-decoration: none; text-transform: uppercase; }
-.boton-nuevo:hover { background: var(--turquesa-hover); }
+.boton-nuevo { display: inline-block; padding: 6px 14px; color: var(--sobre-acento); background: var(--acento); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-decoration: none; text-transform: uppercase; }
+.boton-nuevo:hover { background: var(--acento-hover); }
 .chip-total { display: inline-block; min-width: 34px; padding: 3px 10px; text-align: center; text-decoration: none; font: 600 12px ui-monospace, "JetBrains Mono", Consolas, monospace; color: var(--riel); background: color-mix(in srgb, var(--lavanda) 50%, transparent); border-radius: 999px; }
-@media (prefers-color-scheme: dark) { .chip-total { color: var(--texto); } }
+html[data-modo="oscuro"] .chip-total { color: var(--texto); }
 .estado { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 3px 12px; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); font-size: 12px; color: var(--suave); }
 .punto { width: 8px; height: 8px; border-radius: 50%; background: #f79009; }
 .estado.ok .punto { background: #12b76a; }
@@ -55,6 +67,17 @@ main { padding: 0 20px 24px; }
 .vista { display: grid; gap: 16px; }
 .rejilla-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
 .columna-der { display: grid; gap: 16px; }
+
+/* Apariencia: colores y modo */
+.apariencia { display: flex; align-items: center; gap: 6px; }
+.tema { width: 18px; height: 18px; padding: 0; border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.tema[aria-pressed="true"] { border-color: var(--texto); box-shadow: 0 0 0 2px var(--superficie) inset; }
+.tema[data-tema="turquesa"] { background: #2b9e8f; } .tema[data-tema="azul"] { background: #3b6fd4; }
+.tema[data-tema="violeta"] { background: #7c5cd6; } .tema[data-tema="rosa"] { background: #d6578a; } .tema[data-tema="ambar"] { background: #c96f12; }
+.modo { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-left: 4px; color: var(--suave); background: var(--superficie); border: 1px solid var(--borde); border-radius: 50%; cursor: pointer; }
+.modo:hover { color: var(--texto); }
+.modo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.modo .luna { display: none; } html[data-modo="oscuro"] .modo .sol { display: none; } html[data-modo="oscuro"] .modo .luna { display: block; }
 
 /* Paneles */
 .panel { padding: 20px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; }
@@ -68,17 +91,17 @@ h2 { margin: 0 0 12px; font-size: 15px; }
 label { display: block; margin-bottom: 6px; font-weight: 600; }
 textarea, input[type="search"], select { width: 100%; padding: 9px 12px; font: inherit; color: inherit; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; }
 textarea { resize: vertical; background: var(--sutil); }
-textarea:focus-visible, input:focus-visible, select:focus-visible { outline: none; border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul); }
+textarea:focus-visible, input:focus-visible, select:focus-visible { outline: none; border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento); }
 .fila-form { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
-.boton { padding: 9px 22px; font: inherit; font-weight: 600; color: var(--sobre-turquesa); background: var(--turquesa); border: 0; border-radius: 999px; cursor: pointer; }
-.boton:hover { background: var(--turquesa-hover); }
+.boton { padding: 9px 22px; font: inherit; font-weight: 600; color: var(--sobre-acento); background: var(--acento); border: 0; border-radius: 999px; cursor: pointer; }
+.boton:hover { background: var(--acento-hover); }
 .boton:disabled { opacity: .6; cursor: progress; }
 .boton-sec { padding: 7px 14px; font: inherit; font-size: 12px; font-weight: 500; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .boton-sec:hover { background: var(--sutil); }
 .ejemplos { margin-top: 18px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.chip { padding: 6px 12px; font: inherit; font-size: 12px; color: var(--azul); background: color-mix(in srgb, var(--azul) 14%, transparent); border: 0; border-radius: 999px; cursor: pointer; }
-.chip:hover { background: color-mix(in srgb, var(--azul) 24%, transparent); }
+.chip { padding: 6px 12px; font: inherit; font-size: 12px; color: var(--acento-hover); background: color-mix(in srgb, var(--acento) 14%, transparent); border: 0; border-radius: 999px; cursor: pointer; }
+.chip:hover { background: color-mix(in srgb, var(--acento) 24%, transparent); }
 
 /* Resultado */
 .resultado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
@@ -89,7 +112,7 @@ textarea:focus-visible, input:focus-visible, select:focus-visible { outline: non
 .pildora.Media { color: var(--media); background: var(--media-bg); }
 .pildora.Baja { color: var(--baja); background: var(--baja-bg); }
 .barra { height: 8px; overflow: hidden; background: var(--borde); border-radius: 999px; }
-.barra > div { height: 100%; width: 0; background: var(--azul); border-radius: 999px; transition: width .5s ease; }
+.barra > div { height: 100%; width: 0; background: var(--acento); border-radius: 999px; transition: width .5s ease; }
 .aviso { margin: 12px 0 0; padding: 9px 12px; color: var(--media); background: var(--media-bg); border-radius: 8px; }
 .error { color: var(--alta); background: var(--alta-bg); border-color: transparent; }
 .lista-simple { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -102,7 +125,7 @@ textarea:focus-visible, input:focus-visible, select:focus-visible { outline: non
 .ficha { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; font: inherit; color: var(--suave); background: transparent; border: 0; border-right: 1px solid var(--borde); cursor: pointer; }
 .ficha:last-child { border-right: 0; }
 .ficha:hover { background: color-mix(in srgb, var(--superficie) 60%, transparent); }
-.ficha.activa { background: var(--superficie); color: var(--texto); box-shadow: inset 0 -3px 0 var(--azul); }
+.ficha.activa { background: var(--superficie); color: var(--texto); box-shadow: inset 0 -3px 0 var(--acento); }
 .ficha-texto { font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .numero { display: flex; align-items: center; justify-content: center; min-width: 54px; height: 36px; padding: 0 8px; color: #fff; font: 700 14px ui-monospace, "JetBrains Mono", Consolas, monospace; border-radius: 6px; }
 .n-alta { background: var(--coral); } .n-media { background: var(--oliva); } .n-baja { background: var(--turquesa); color: var(--sobre-turquesa); }
@@ -112,7 +135,7 @@ textarea:focus-visible, input:focus-visible, select:focus-visible { outline: non
 .herramientas select { width: auto; }
 .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; padding: 16px; background: color-mix(in srgb, var(--sutil) 60%, transparent); }
 .ticket { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; }
-.ticket:hover { border-color: var(--azul); }
+.ticket:hover { border-color: var(--acento); }
 .ticket-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .etiqueta-cat { padding: 2px 8px; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; }
 .c1 { background: var(--azul); } .c2 { background: var(--coral); } .c3 { background: var(--ambar); } .c4 { background: var(--turquesa); color: var(--sobre-turquesa); } .c5 { background: var(--oliva); } .c0 { background: var(--suave); }
@@ -150,7 +173,7 @@ textarea:focus-visible, input:focus-visible, select:focus-visible { outline: non
   .riel-texto { display: block; font-size: 10px; }
   .riel-logo { display: none; }
   .barra-sup { flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; }
-  .barra-der { margin-left: auto; }
+  .barra-der { margin-left: auto; flex-wrap: wrap; }
   main { padding: 0 14px 16px; }
   .rejilla-2 { grid-template-columns: 1fr; }
   .fichas { grid-template-columns: repeat(3, 1fr); }
