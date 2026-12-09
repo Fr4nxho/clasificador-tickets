@@ -31,6 +31,14 @@ Es ligero: entrena en segundos, usa solo CPU y no necesita internet ni GPU.
 
 ![Clasificación desde la terminal](docs/terminal.png)
 
+**La web en JavaScript** (modo oscuro; el color y el modo se pueden cambiar)
+
+| Clasificar | Bandeja |
+|---|---|
+| ![Pestaña Clasificar](docs/web-clasificar.png) | ![Pestaña Bandeja](docs/web-bandeja.png) |
+| **Métricas** | **Acerca del proyecto** |
+| ![Pestaña Métricas](docs/web-metricas.png) | ![Pestaña Acerca](docs/web-acerca.png) |
+
 **En la web (Streamlit)**
 
 ![Interfaz web con Streamlit](docs/web.png)
