@@ -100,7 +100,17 @@
                 <p class="rotulo espacio">Confianza en la prioridad: <strong id="r-conf-pri"></strong></p>
                 <div class="barra"><div id="r-barra-pri"></div></div>
                 <p id="r-aviso" class="aviso" hidden>Confianza baja: conviene que una persona revise este ticket.</p>
-                <p class="espacio"><a href="#bandeja">Ver en la bandeja →</a></p>
+                <div id="r-explica" class="espacio">
+                  <p class="rotulo">¿Por qué esta categoría? Palabras que más pesaron</p>
+                  <div id="r-pal-cat" class="palabras"></div>
+                  <p class="rotulo">¿Por qué esta prioridad?</p>
+                  <div id="r-pal-pri" class="palabras"></div>
+                </div>
+                <div class="acciones">
+                  <button id="r-corregir" type="button" class="boton-sec">¿No es correcto? Corregir</button>
+                  <a href="#bandeja">Ver en la bandeja →</a>
+                </div>
+                <p id="r-gracias" class="gracias" role="status" hidden>Gracias. Tu corrección quedó guardada; una persona la revisa antes de usarla para reentrenar.</p>
               </section>
 
               <section id="error" class="panel error" role="alert" hidden></section>
@@ -176,7 +186,8 @@
                 <li>Estudió 974 tickets <strong>simulados</strong> (140 frases base).</li>
                 <li>Aprendió qué palabras indican cada categoría (TF-IDF + regresión logística).</li>
                 <li>Se probó con frases que nunca vio: por eso acierta ~78 %, no 100 %.</li>
-                <li>Esta web envía tu texto a la API y muestra la respuesta con su confianza.</li>
+                <li>Esta web envía tu texto a la API y muestra la respuesta, su confianza y las palabras que más pesaron.</li>
+                <li>Si se equivoca, puedes corregirla. Las correcciones no reentrenan el modelo solas: una persona las revisa primero, para que nadie pueda «envenenarlo» con datos falsos.</li>
               </ol>
             </div>
             <div class="panel">
@@ -199,6 +210,23 @@
       </main>
     </div>
   </div>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+    <form id="form-corregir">
+      <h2 id="dialogo-titulo">Corregir la respuesta</h2>
+      <p id="c-texto" class="suave pequeno"></p>
+      <label for="c-categoria">Categoría correcta</label>
+      <select id="c-categoria"></select>
+      <label for="c-prioridad" class="espacio">Prioridad correcta</label>
+      <select id="c-prioridad"></select>
+      <p class="suave pequeno espacio">Tu corrección no cambia el modelo al instante: se guarda y una persona la revisa antes de usarla.</p>
+      <p id="c-error" class="aviso" role="alert" hidden></p>
+      <div class="fila-form">
+        <button id="c-cancelar" type="button" class="boton-sec">Cancelar</button>
+        <button id="c-enviar" type="submit" class="boton">Enviar corrección</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="config.js"></script>
   <script src="app.js"></script>

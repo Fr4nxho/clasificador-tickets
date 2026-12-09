@@ -9,6 +9,7 @@ const PRIORIDADES = ["Alta", "Media", "Baja"];
 const COLOR_CATEGORIA = {
   "Acceso / Contraseña": "c1", "Hardware": "c2", "Impresora": "c3", "Red / Internet": "c4", "Software": "c5",
 };
+const CATEGORIAS = Object.keys(COLOR_CATEGORIA);   // deben coincidir con las de la API (GET /categorias)
 const VISTAS = { clasificar: "Clasificar", bandeja: "Bandeja", metricas: "Métricas", acerca: "Acerca del proyecto" };
 const EJEMPLOS = [
   "No hay internet en recepción desde esta mañana",
@@ -61,6 +62,10 @@ function agregarTicket(r) {
   guardarBandeja([ticket, ...lista].slice(0, LIMITE_BANDEJA));
   actualizarTotal();
   dibujarRecientes();
+  return ticket;
+}
+function actualizarTicket(id, cambios) {
+  guardarBandeja(leerBandeja().map((t) => (t.id === id ? { ...t, ...cambios } : t)));
 }
 function actualizarTotal() {
   $("total-chip").textContent = leerBandeja().length;
@@ -114,7 +119,26 @@ function mostrarResultado(r) {
   $("r-conf-pri").textContent = porcentaje(r.confianza_prioridad) + "%";
   ponerBarra("r-barra-pri", r.confianza_prioridad);
   $("r-aviso").hidden = !r.revisar;
+  $("r-gracias").hidden = true;
+  dibujarPalabras("r-pal-cat", r.explicacion);
+  dibujarPalabras("r-pal-pri", r.explicacion_prioridad);
   $("resultado").hidden = false;
+}
+function dibujarPalabras(idContenedor, lista) {
+  const caja = $(idContenedor);
+  caja.replaceChildren();
+  if (!lista || lista.length === 0) {
+    caja.append(el("span", "suave pequeno", "El modelo no reconoció palabras que haya visto al entrenar."));
+    return;
+  }
+  const maximo = Math.max(...lista.map((p) => p.peso));
+  for (const p of lista) {
+    const chip = el("span", "palabra");
+    chip.style.setProperty("--peso", (p.peso / maximo).toFixed(2));   // más peso = color más intenso
+    chip.title = `Explica el ${porcentaje(p.peso)} % de la decisión`;
+    chip.append(p.palabra, el("small", "", " " + porcentaje(p.peso) + "%"));
+    caja.append(chip);
+  }
 }
 function mostrarError(mensaje) {
   $("resultado").hidden = true;
@@ -166,14 +190,28 @@ function tarjeta(t) {
   const a = el("div"); a.append(el("span", "", "Categoría " + porcentaje(t.confianza) + "%"), barraConfianza(t.confianza));
   const b = el("div"); b.append(el("span", "", "Prioridad " + porcentaje(t.confianza_prioridad) + "%"), barraConfianza(t.confianza_prioridad));
   conf.append(a, b);
+  const claves = (t.explicacion || []).slice(0, 3).map((p) => p.palabra).join(" · ");
   const pie = el("div", "ticket-pie");
   const fecha = new Date(t.fecha).toLocaleString("es-PE", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
   const izq = el("span", "", fecha);
   const der = el("span");
   if (t.revisar) der.append(el("span", "revisar-chip", "Revisar"), " ");
+  if (t.correccion) {
+    const chip = el("span", "corregido-chip", "Corregido");
+    chip.title = `Corregido a: ${t.correccion.categoria} · ${t.correccion.prioridad}`;
+    der.append(chip, " ");
+  } else {
+    const boton = el("button", "enlace-boton", "Corregir");
+    boton.type = "button";
+    boton.addEventListener("click", () => abrirCorreccion(t));
+    der.append(boton, " ");
+  }
   der.append(el("span", "id-chip", t.id));
   pie.append(izq, der);
-  art.append(cab, texto, conf, pie);
+  art.append(cab, texto);
+  if (claves) art.append(el("p", "ticket-claves", "Palabras clave: " + claves));
+  if (t.correccion) art.append(el("p", "ticket-corregido", `Corregido a: ${t.correccion.categoria} · ${t.correccion.prioridad}`));
+  art.append(conf, pie);
   return art;
 }
 function dibujarBandeja() {
@@ -254,6 +292,14 @@ async function dibujarMetricas() {
     for (const caja of [fc, fp]) caja.replaceChildren(el("p", "suave pequeno", "No se pudieron cargar las métricas del modelo."));
   }
 
+  pedir("/correcciones/resumen", {}, 8000).then((d) => {   // sin bloquear: la API puede estar dormida
+    if ($("vista-metricas").hidden) return;
+    for (const viejo of kpis.querySelectorAll(".kpi-correcciones")) viejo.remove();
+    const nuevo = kpi(String(d.total), "Correcciones recibidas");
+    nuevo.classList.add("kpi-correcciones");
+    kpis.append(nuevo);
+  }).catch(() => {});
+
   const mis = leerBandeja();
   const mc = $("mis-categorias"), mp = $("mis-prioridades"), conf = $("mis-confianza");
   if (mis.length === 0) {
@@ -271,6 +317,53 @@ async function dibujarMetricas() {
   conf.textContent = `Confianza media en la categoría: ${porcentaje(media)} % · ${mis.filter((t) => t.revisar).length} ticket(s) por revisar.`;
 }
 
+// --- Corrección ----------------------------------------------------------
+let ultimoTicket = null;       // el ticket recién clasificado (lo corrige el botón del resultado)
+let ticketACorregir = null;
+
+function abrirCorreccion(ticket) {
+  ticketACorregir = ticket;
+  $("c-texto").textContent = "«" + ticket.texto + "»";
+  const actual = ticket.correccion || ticket;      // se parte de lo que dijo el modelo
+  $("c-categoria").value = actual.categoria;
+  $("c-prioridad").value = actual.prioridad;
+  $("c-error").hidden = true;
+  $("dialogo").showModal();
+}
+for (const c of CATEGORIAS) { const o = el("option", "", c); o.value = c; $("c-categoria").append(o); }
+for (const p of PRIORIDADES) { const o = el("option", "", p); o.value = p; $("c-prioridad").append(o); }
+$("c-cancelar").addEventListener("click", () => $("dialogo").close());
+$("r-corregir").addEventListener("click", () => { if (ultimoTicket) abrirCorreccion(ultimoTicket); });
+
+$("form-corregir").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const ticket = ticketACorregir;
+  if (!ticket) return;
+  const correccion = { categoria: $("c-categoria").value, prioridad: $("c-prioridad").value };
+  $("c-enviar").disabled = true;
+  $("c-enviar").textContent = "Enviando…";
+  try {
+    await pedir("/correcciones", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texto: ticket.texto, ...correccion }),
+    });
+    actualizarTicket(ticket.id, { correccion });
+    if (ultimoTicket && ultimoTicket.id === ticket.id) ultimoTicket.correccion = correccion;
+    $("dialogo").close();
+    $("r-gracias").hidden = !(ultimoTicket && ultimoTicket.id === ticket.id && !$("resultado").hidden);
+    dibujarRecientes();
+    if (!$("vista-bandeja").hidden) dibujarBandeja();
+  } catch (error) {
+    const sinRed = error.name === "AbortError" || error instanceof TypeError;
+    $("c-error").textContent = sinRed ? "No se pudo conectar con la API. Intenta de nuevo en un minuto." : error.message;
+    $("c-error").hidden = false;
+  } finally {
+    $("c-enviar").disabled = false;
+    $("c-enviar").textContent = "Enviar corrección";
+  }
+});
+
 // --- Eventos -------------------------------------------------------------
 $("formulario").addEventListener("submit", async (evento) => {
   evento.preventDefault();
@@ -285,7 +378,7 @@ $("formulario").addEventListener("submit", async (evento) => {
       body: JSON.stringify({ texto }),
     });
     mostrarResultado(resultado);
-    agregarTicket(resultado);
+    ultimoTicket = agregarTicket(resultado);
     marcarEstado("ok", "API lista");
   } catch (error) {
     const sinRed = error.name === "AbortError" || error instanceof TypeError;
