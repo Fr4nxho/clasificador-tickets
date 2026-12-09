@@ -1,0 +1,12 @@
+# Configuración para publicar la API gratis en Render (Blueprint).
+services:
+  - type: web
+    name: clasificador-tickets-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
