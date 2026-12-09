@@ -3,7 +3,8 @@
 Proyecto de Machine Learning que lee el texto de un ticket de soporte técnico y lo
 clasifica en una categoría: **Red / Internet, Impresora, Acceso / Contraseña, Software
 o Hardware**, y sugiere una **prioridad** (alta, media o baja). Incluye evaluación honesta,
-comparación de modelos, historial en base de datos (SQLite), una web con Streamlit y pruebas
+comparación de modelos, **explicación de cada respuesta**, **correcciones de una persona**,
+historial en base de datos (SQLite), una web en JavaScript, una demo en Streamlit y pruebas
 automáticas.
 
 [![Pruebas](https://github.com/Fr4nxho/clasificador-tickets/actions/workflows/tests.yml/badge.svg)](https://github.com/Fr4nxho/clasificador-tickets/actions/workflows/tests.yml)
@@ -60,7 +61,34 @@ POST /clasificar
 |---|---|---|
 | `GET` | `/salud` | Comprueba que la API y el modelo están listos |
 | `GET` | `/categorias` | Lista categorías y prioridades |
-| `POST` | `/clasificar` | Clasifica un ticket (3 a 1000 caracteres) |
+| `POST` | `/clasificar` | Clasifica un ticket (3 a 1000 caracteres) y devuelve las palabras que más pesaron |
+| `POST` | `/correcciones` | Guarda la corrección de una persona (categoría y prioridad correctas) |
+| `GET` | `/correcciones/resumen` | Cuenta las correcciones guardadas |
+| `GET` | `/correcciones` | Lista las correcciones (requiere el encabezado `X-Token`) |
+
+## Explicación y correcciones
+
+**¿Por qué esta respuesta?** Junto a cada predicción, la API devuelve las palabras que más
+empujaron hacia la categoría y la prioridad (`explicacion` y `explicacion_prioridad`). Se
+calculan multiplicando el valor TF-IDF de cada palabra por el peso que el modelo le dio a la
+clase elegida. Así se ve, por ejemplo, que "impresora" y "tóner" llevaron a *Impresora*.
+
+**Corregir y reentrenar.** Si la respuesta es incorrecta, una persona puede enviar la
+categoría y la prioridad correctas. Las correcciones se guardan en SQLite (`correcciones.db`,
+que no se sube a GitHub) y **no cambian el modelo solas**: se revisan y luego se agregan al
+dataset con `reentrenar.py`. Así se evita que alguien "envenene" el modelo con datos falsos.
+
+```powershell
+python reentrenar.py                                   # simulacro: muestra qué se agregaría
+python reentrenar.py --api URL --token TOKEN           # lee las correcciones de la API
+python reentrenar.py --api URL --token TOKEN --aplicar # las agrega a datos/tickets.csv
+```
+
+El token de lectura (`ADMIN_TOKEN`) lo genera Render y **nunca** se sube a git.
+
+> **Límite del plan gratuito:** el disco de Render es temporal, así que las correcciones se
+> pierden cuando el servicio se reinicia. Para conservarlas haría falta una base de datos
+> externa gratuita.
 
 ## Resultados
 
@@ -127,10 +155,12 @@ python -m http.server 5500     # abre http://localhost:5500
 | `matriz_confusion.py` | Dibuja la matriz de confusión |
 | `clasificador.py` | Clasifica un texto (categoría, prioridad y confianza); entrena si falta el modelo |
 | `historial.py` | Guarda cada clasificación en SQLite |
+| `correcciones.py` | Guarda y lista las correcciones de una persona (SQLite) |
+| `reentrenar.py` | Agrega las correcciones revisadas al dataset |
 | `clasificar.py` | Clasifica desde la terminal |
 | `app.py` | Interfaz web con Streamlit |
 | `api.py` | API REST con FastAPI (validación, CORS, documentación automática) |
-| `web/` | Frontend en HTML, CSS y JavaScript sin librerías |
+| `web/` | Frontend en HTML, CSS y JavaScript sin librerías: pestañas, bandeja, métricas y selector de color |
 | `tests/` | Pruebas automáticas con pytest |
 | `.github/workflows/` | Pruebas automáticas (CI) y publicación de la web (GitHub Pages) |
 | `render.yaml` | Configuración para publicar la API en Render |
@@ -146,6 +176,7 @@ Para entender cómo funciona cada parte, lee **[COMO-FUNCIONA.md](COMO-FUNCIONA.
 
 ## Ideas para seguir
 
-- Probar con tickets reales y anonimizados.
 - Usar también el área y el equipo como datos de entrada.
-- Reentrenar el modelo desde la web con las correcciones de una persona.
+- Guardar las correcciones en una base de datos externa gratuita para que no se pierdan.
+- Un panel de estadísticas con los tickets clasificados.
+- Probar con tickets reales y anonimizados.
