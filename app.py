@@ -9,7 +9,7 @@ import streamlit as st
 from datetime import datetime
 
 import historial
-from clasificador import cargar_modelo, clasificar, prioridad
+from clasificador import cargar_modelo, clasificar, explicar, prioridad
 
 st.set_page_config(page_title="Clasificador de tickets", page_icon="🎫")
 st.title("Clasificador de tickets de soporte")
@@ -36,6 +36,15 @@ if st.button("Clasificar") and texto.strip():
     st.progress(confianza, text=f"Confianza en la categoría: {confianza:.0%}")
     if confianza < 0.5:
         st.warning("Confianza baja: conviene que una persona revise este ticket.")
+    with st.expander("¿Por qué esta respuesta?"):
+        for titulo, objetivo in (("Palabras que más pesaron en la categoría", "categoria"),
+                                 ("Palabras que más pesaron en la prioridad", "prioridad")):
+            palabras = explicar(modelos(), texto, objetivo)
+            st.markdown(f"**{titulo}**")
+            if palabras:
+                st.bar_chart(pd.DataFrame(palabras, columns=["Palabra", "Peso"]).set_index("Palabra"))
+            else:
+                st.caption("El modelo no reconoció palabras que haya visto al entrenar.")
 
 st.subheader("Tickets clasificados en esta sesión")
 filas = st.session_state["mis_tickets"]
