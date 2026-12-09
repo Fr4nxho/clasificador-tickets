@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clasificador de tickets</title>
+  <meta name="description" content="Clasifica tickets de soporte técnico por categoría y prioridad con Machine Learning.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="etiqueta">Proyecto de Machine Learning</p>
+      <h1>Clasificador de tickets de soporte</h1>
+      <p class="intro">Escribe el problema como lo diría un usuario. El modelo propone la
+        <strong>categoría</strong> y la <strong>prioridad</strong>.</p>
+      <p id="estado" class="estado" role="status" aria-live="polite"><span class="punto"></span><span id="estado-texto">Conectando con la API…</span></p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Nuevo ticket</h2>
+      <form id="formulario" novalidate>
+        <label for="texto">Describe el problema</label>
+        <textarea id="texto" rows="4" maxlength="1000" placeholder="Ej: No puedo imprimir desde mi laptop"></textarea>
+        <div class="fila-form">
+          <span id="contador" class="contador">0 / 1000</span>
+          <button id="boton" type="submit" class="boton">Clasificar</button>
+        </div>
+      </form>
+      <div class="ejemplos">
+        <span>Prueba con un ejemplo:</span>
+        <div id="ejemplos" class="chips"></div>
+      </div>
+    </section>
+
+    <section id="resultado" class="tarjeta resultado" aria-live="polite" hidden>
+      <h2>Resultado</h2>
+      <div class="resultado-grid">
+        <div>
+          <p class="rotulo">Categoría</p>
+          <p id="r-categoria" class="valor-grande"></p>
+        </div>
+        <div>
+          <p class="rotulo">Prioridad sugerida</p>
+          <p><span id="r-prioridad" class="pildora"></span></p>
+        </div>
+      </div>
+      <p class="rotulo">Confianza en la categoría: <strong id="r-confianza"></strong></p>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="r-barra"><div id="r-relleno"></div></div>
+      <p id="r-aviso" class="aviso" hidden>Confianza baja: conviene que una persona revise este ticket.</p>
+    </section>
+
+    <section id="error" class="tarjeta error" role="alert" hidden></section>
+
+    <section class="tarjeta" aria-labelledby="titulo-hist">
+      <h2 id="titulo-hist">Tus últimos tickets</h2>
+      <ul id="historial" class="historial"></ul>
+      <p id="historial-vacio" class="vacio">Todavía no clasificaste ningún ticket.</p>
+    </section>
+  </main>
+
+  <footer class="contenedor pie">
+    <p>Modelo entrenado con <strong>tickets simulados</strong>. Frontend en JavaScript, API en FastAPI, modelo en scikit-learn.</p>
+    <p><a href="https://github.com/Fr4nxho/clasificador-tickets">Código en GitHub</a> ·
+       <a id="enlace-docs" href="#" target="_blank" rel="noopener">Documentación de la API</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
