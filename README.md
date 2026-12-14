@@ -82,9 +82,10 @@ calculan multiplicando el valor TF-IDF de cada palabra por el peso que el modelo
 clase elegida. Así se ve, por ejemplo, que "impresora" y "tóner" llevaron a *Impresora*.
 
 **Corregir y reentrenar.** Si la respuesta es incorrecta, una persona puede enviar la
-categoría y la prioridad correctas. Las correcciones se guardan en SQLite (`correcciones.db`,
-que no se sube a GitHub) y **no cambian el modelo solas**: se revisan y luego se agregan al
-dataset con `reentrenar.py`. Así se evita que alguien "envenene" el modelo con datos falsos.
+categoría y la prioridad correctas. Las correcciones se guardan en una base de datos Postgres
+gratuita (Neon) cuando existe la variable `DATABASE_URL`, y en SQLite (`correcciones.db`, que no
+se sube a GitHub) cuando no existe. **No cambian el modelo solas**: se revisan y luego se agregan
+al dataset con `reentrenar.py`. Así se evita que alguien "envenene" el modelo con datos falsos.
 
 ```powershell
 python reentrenar.py                                   # simulacro: muestra qué se agregaría
@@ -92,11 +93,12 @@ python reentrenar.py --api URL --token TOKEN           # lee las correcciones de
 python reentrenar.py --api URL --token TOKEN --aplicar # las agrega a datos/tickets.csv
 ```
 
-El token de lectura (`ADMIN_TOKEN`) lo genera Render y **nunca** se sube a git.
+El token de lectura (`ADMIN_TOKEN`) y la dirección de la base (`DATABASE_URL`) son secretos:
+los configuro en el panel de Render y **nunca** se suben a git.
 
-> **Límite del plan gratuito:** el disco de Render es temporal, así que las correcciones se
-> pierden cuando el servicio se reinicia. Para conservarlas haría falta una base de datos
-> externa gratuita.
+> **Sobre el plan gratuito:** el disco de Render es temporal, así que antes las correcciones se
+> perdían cuando el servicio se reiniciaba. Ahora van a Neon y se conservan. La API sigue
+> durmiéndose si nadie la usa.
 
 ## Resultados
 
@@ -163,7 +165,7 @@ python -m http.server 5500     # abre http://localhost:5500
 | `matriz_confusion.py` | Dibuja la matriz de confusión |
 | `clasificador.py` | Clasifica un texto (categoría, prioridad y confianza); entrena si falta el modelo |
 | `historial.py` | Guarda cada clasificación en SQLite |
-| `correcciones.py` | Guarda y lista las correcciones de una persona (SQLite) |
+| `correcciones.py` | Guarda y lista las correcciones de una persona (Postgres en Neon, o SQLite sin `DATABASE_URL`) |
 | `reentrenar.py` | Agrega las correcciones revisadas al dataset |
 | `clasificar.py` | Clasifica desde la terminal |
 | `app.py` | Interfaz web con Streamlit |
@@ -185,6 +187,5 @@ Para entender cómo funciona cada parte, lee **[COMO-FUNCIONA.md](COMO-FUNCIONA.
 ## Ideas para seguir
 
 - Usar también el área y el equipo como datos de entrada.
-- Guardar las correcciones en una base de datos externa gratuita para que no se pierdan.
 - Un panel de estadísticas con los tickets clasificados.
 - Probar con tickets reales y anonimizados.
