@@ -85,7 +85,7 @@ sin sentido).
 
 **Corregir y reentrenar.** Cuando una persona detecta un error, envía la categoría y prioridad
 correctas (`POST /correcciones`). Esas correcciones **no entran solas** al modelo:
-1. Se guardan en SQLite (`correcciones.db`).
+1. Se guardan en una base de datos Postgres externa (Neon). Si no hay base externa configurada, usa SQLite (`correcciones.db`).
 2. Alguien las revisa y corre `reentrenar.py` para agregarlas a `datos/tickets.csv`.
 3. Se vuelve a entrenar con `entrenar.py`.
 
@@ -94,11 +94,14 @@ mandar datos falsos para dañarlo (**envenenamiento de datos**). Poner a una per
 se llama *human-in-the-loop*.
 
 La ruta para **leer** las correcciones pide un token secreto (`X-Token`, guardado como
-variable de entorno `ADMIN_TOKEN`). Los secretos nunca van en el código ni en git.
+variable de entorno `ADMIN_TOKEN`). Los secretos nunca van en el código ni en git. La dirección
+de la base de datos también es un secreto: va en la variable `DATABASE_URL`, configurada en el
+panel de Render.
 
-**Límite del plan gratuito:** la API en Render tiene disco temporal, así que las correcciones
-se borran si el servicio se reinicia. Además, si nadie la usa, se duerme y la primera consulta
-tarda cerca de un minuto. Para uso real se necesitaría una base de datos externa.
+**Por qué una base externa:** la API en Render tiene disco temporal, así que con SQLite las
+correcciones se borraban si el servicio se reiniciaba. Con Neon se conservan. Lo comprobé
+haciendo un deploy manual y viendo que el contador (`/correcciones/resumen`) seguía igual.
+Si nadie usa la API, igual se duerme y la primera consulta tarda cerca de un minuto.
 
 ## 7. Glosario
 
@@ -140,7 +143,7 @@ muestra que frases como "no puedo entrar a la intranet" confunden al modelo.
 - **¿Por qué una API aparte y no todo en Streamlit?** Para separar el modelo de la interfaz: la misma API sirve a varias fachadas y se puede escalar o cambiar por separado.
 - **¿Qué es CI?** Integración continua: un servidor corre las pruebas en cada cambio, así un error se detecta antes de publicar.
 - **¿Son datos reales?** No, son simulados, y está indicado en el README.
-- **¿Cómo lo mejorarías?** Más datos reales, usar también el área y el equipo, y guardar las correcciones en una base de datos externa para que no se pierdan.
+- **¿Cómo lo mejorarías?** Más datos reales y usar también el área y el equipo.
 - **¿Cómo sabes por qué decidió eso el modelo?** Multiplico el valor TF-IDF de cada palabra por el peso que el modelo le dio a la clase elegida, y muestro las que más suman.
 - **¿Por qué las correcciones no reentrenan el modelo solas?** Para evitar que alguien lo dañe con datos falsos: una persona las revisa antes.
 - **¿Por qué la web entrena el modelo si falta?** `modelo.joblib` no se sube a GitHub (se regenera), y así la web funciona en un servidor nuevo.
