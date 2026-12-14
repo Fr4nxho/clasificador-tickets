@@ -126,24 +126,3 @@ Si nadie usa la API, igual se duerme y la primera consulta tarda cerca de un min
 La diagonal (arriba-izquierda a abajo-derecha) son los aciertos. Fuera de la diagonal están
 los errores. Por ejemplo, el cruce **Red / Internet (real) → Acceso / Contraseña (predicho)**
 muestra que frases como "no puedo entrar a la intranet" confunden al modelo.
-
-## 9. Qué dirías al exponerlo (resumen de 1 minuto)
-
-> "Hice un clasificador que lee un ticket de soporte y lo manda a su categoría. Usa TF-IDF y
-> regresión logística. Como los datos son simulados, lo evalué con validación cruzada
-> agrupada para no inflar la nota y obtuve cerca de 78% en categoría. Comparé tres modelos y quedaron
-> parecidos. Lo expuse con una API en FastAPI, hice un frontend en JavaScript y las pruebas corren solas con GitHub Actions. Guardo cada resultado en SQLite y también hay una versión en Streamlit. La web muestra qué palabras pesaron en cada respuesta y deja corregirla; esas correcciones se revisan antes de reentrenar.
-> Lo siguiente sería probarlo con tickets reales."
-
-## 10. Preguntas que te pueden hacer
-
-- **¿Por qué no 100%?** Porque evalúo con frases que el modelo no vio y hay categorías cercanas.
-- **¿Por qué regresión logística y no una red neuronal?** Con pocos datos de texto corto, los
-  modelos simples funcionan bien, entrenan en segundos y son fáciles de explicar.
-- **¿Por qué una API aparte y no todo en Streamlit?** Para separar el modelo de la interfaz: la misma API sirve a varias fachadas y se puede escalar o cambiar por separado.
-- **¿Qué es CI?** Integración continua: un servidor corre las pruebas en cada cambio, así un error se detecta antes de publicar.
-- **¿Son datos reales?** No, son simulados, y está indicado en el README.
-- **¿Cómo lo mejorarías?** Más datos reales y usar también el área y el equipo.
-- **¿Cómo sabes por qué decidió eso el modelo?** Multiplico el valor TF-IDF de cada palabra por el peso que el modelo le dio a la clase elegida, y muestro las que más suman.
-- **¿Por qué las correcciones no reentrenan el modelo solas?** Para evitar que alguien lo dañe con datos falsos: una persona las revisa antes.
-- **¿Por qué la web entrena el modelo si falta?** `modelo.joblib` no se sube a GitHub (se regenera), y así la web funciona en un servidor nuevo.
