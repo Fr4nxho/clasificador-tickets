@@ -15,3 +15,7 @@ services:
       # la ves en el panel: servicio → Environment. No se escribe en el repositorio.
       - key: ADMIN_TOKEN
         generateValue: true
+      # Dirección de la base de datos externa (Neon, Postgres) para guardar las correcciones.
+      # La pegas tú en el panel de Render (servicio -> Environment). No se escribe en el repositorio.
+      - key: DATABASE_URL
+        sync: false

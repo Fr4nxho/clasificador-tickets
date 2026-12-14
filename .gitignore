@@ -6,3 +6,4 @@ historial.db
 .pytest_cache/
 .streamlit/
 correcciones.db
+.env
